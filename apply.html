@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Nervous System Work — Adventure Health</title>
+  <meta name="description" content="Apply for in-person bodywork, the 8-week nervous system cohort, or Ian's private container. Work with a Trauma-Informed Nervous System & Performance Optimization Specialist. Applications reviewed within 48 hours.">
+  <link rel="canonical" href="https://adventurehealth.com/apply.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="Apply — Adventure Health">
+  <meta property="og:description" content="Apply for in-person bodywork, the group cohort, or private container. Ian reviews every application personally within 48 hours.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adventurehealth.com/apply.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global.css">
+
+  <style>
+    .apply-hero {
+      min-height: 45vh;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--s-32) 0 var(--s-16);
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(176, 86, 53, 0.12), transparent 60%),
+        linear-gradient(160deg, #0B1A0E 0%, #060E07 100%);
+      position: relative;
+    }
+    .apply-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to top, var(--cream), transparent);
+    }
+
+    /* Application form styles */
+    .application-section {
+      background: var(--cream);
+      color: var(--dark);
+      padding: var(--s-24) 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: var(--s-16);
+      align-items: start;
+    }
+
+    .form-sidebar {}
+
+    .tier-selector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+      margin-bottom: var(--s-8);
+    }
+
+    .tier-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s-3);
+      padding: var(--s-4);
+      border: 1px solid rgba(8, 14, 10, 0.12);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .tier-option:hover {
+      border-color: var(--terracotta);
+      background: rgba(176, 86, 53, 0.04);
+    }
+
+    .tier-option input[type="radio"] {
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--terracotta);
+    }
+
+    .tier-option-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .tier-option-price {
+      font-size: 0.78rem;
+      color: rgba(8, 14, 10, 0.5);
+    }
+
+    /* Form fields */
+    .form-main {}
+
+    .form-field {
+      margin-bottom: var(--s-6);
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(8, 14, 10, 0.6);
+      margin-bottom: var(--s-2);
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      background: white;
+      border: 1px solid rgba(8, 14, 10, 0.15);
+      border-radius: var(--r-sm);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--sage);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s-4);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: rgba(8, 14, 10, 0.45);
+      margin-top: var(--s-2);
+      line-height: 1.5;
+    }
+
+    .form-submit-area {
+      padding-top: var(--s-6);
+      border-top: 1px solid rgba(8, 14, 10, 0.08);
+    }
+
+    .honeypot {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+    }
+
+    /* Success state */
+    #form-success {
+      text-align: center;
+      padding: var(--s-16);
+    }
+
+    #form-success .success-icon {
+      font-size: 2rem;
+      margin-bottom: var(--s-4);
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="navbar-logo">Adventure Health<span>Nervous System Regulation</span></a>
+    <ul class="navbar-nav">
+      <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="work-with-me.html">The Work</a></li>
+      <li><a href="bodywork.html">Bodywork</a></li>
+      <li><a href="group-cohort.html">Group Cohort</a></li>
+      <li><a href="private-container.html">Private</a></li>
+      <li><a href="apply.html" class="navbar-cta" style="opacity:1;">Apply</a></li>
+    </ul>
+    <button class="navbar-menu-btn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <a href="index.html">Home</a>
+    <a href="philosophy.html">Philosophy</a>
+    <a href="work-with-me.html">The Work</a>
+    <a href="bodywork.html">Bodywork</a>
+    <a href="group-cohort.html">Group Cohort</a>
+    <a href="private-container.html">Private Container</a>
+    <a href="apply.html">Apply</a>
+  </div>
+
+  <header class="apply-hero">
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="hero-label" style="margin-bottom: var(--s-4);">Begin the Application</div>
+      <h1 style="font-family: var(--font-serif); font-weight: 300; font-style: italic; font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--cream); line-height: 1.05; max-width: 18ch;">
+        This is a mutual fit assessment.
+      </h1>
+    </div>
+  </header>
+
+  <main class="application-section" id="application-form-section">
+    <div class="container">
+
+      <div class="form-grid">
+
+        <!-- Sidebar info -->
+        <div class="form-sidebar">
+          <div style="margin-bottom: var(--s-8);">
+            <h2 style="font-family: var(--font-serif); font-weight: 300; font-style: italic; font-size: 1.75rem; color: var(--dark); margin-bottom: var(--s-4);">What happens next</h2>
+            <div style="display: flex; flex-direction: column; gap: var(--s-4);">
+              <div style="display: flex; gap: var(--s-4); align-items: flex-start;">
+                <span style="background: var(--terracotta); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--font-label); font-size: 0.6rem; flex-shrink: 0; margin-top: 2px;">1</span>
+                <div>
+                  <div style="font-weight: 500; font-size: 0.9rem; color: var(--dark); margin-bottom: 3px;">You submit this form</div>
+                  <div style="font-size: 0.82rem; color: rgba(8,14,10,0.6); line-height: 1.5;">Takes about 10 minutes. We confirm this is the right container for your nervous system right now.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--s-4); align-items: flex-start;">
+                <span style="background: var(--sage); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--font-label); font-size: 0.6rem; flex-shrink: 0; margin-top: 2px;">2</span>
+                <div>
+                  <div style="font-weight: 500; font-size: 0.9rem; color: var(--dark); margin-bottom: 3px;">Ian reviews personally</div>
+                  <div style="font-size: 0.82rem; color: rgba(8,14,10,0.6); line-height: 1.5;">Within 48 hours. Ian reads every application and responds personally — not an automated system.</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: var(--s-4); align-items: flex-start;">
+                <span style="background: var(--gold); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-family: var(--font-label); font-size: 0.6rem; flex-shrink: 0; margin-top: 2px;">3</span>
+                <div>
+                  <div style="font-weight: 500; font-size: 0.9rem; color: var(--dark); margin-bottom: 3px;">Screening call (if applicable)</div>
+                  <div style="font-size: 0.82rem; color: rgba(8,14,10,0.6); line-height: 1.5;">For the private container and group cohort, a 15–30 min call confirms fit before enrollment.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- What we look for -->
+          <div style="background: var(--forest); border-radius: var(--r-sm); padding: var(--s-6);">
+            <div class="t-label" style="color: var(--sage-light); margin-bottom: var(--s-4);">What We Look For</div>
+            <div style="display: flex; flex-direction: column; gap: var(--s-3);">
+              <div style="font-size: 0.83rem; color: var(--mist); display: flex; gap: var(--s-2); align-items: flex-start;">
+                <span style="color: var(--sage-light);">✓</span>
+                Self-awareness about your patterns
+              </div>
+              <div style="font-size: 0.83rem; color: var(--mist); display: flex; gap: var(--s-2); align-items: flex-start;">
+                <span style="color: var(--sage-light);">✓</span>
+                Motivated by sustainability, not just crisis response
+              </div>
+              <div style="font-size: 0.83rem; color: var(--mist); display: flex; gap: var(--s-2); align-items: flex-start;">
+                <span style="color: var(--sage-light);">✓</span>
+                Willing to commit to the full container
+              </div>
+              <div style="font-size: 0.83rem; color: rgba(242,237,227,0.35); display: flex; gap: var(--s-2); align-items: flex-start; padding-top: var(--s-3); border-top: 1px solid rgba(242,237,227,0.06);">
+                <span>✗</span>
+                Not the right fit if in active crisis requiring clinical support
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-main">
+          <form id="application-form" novalidate>
+            <!-- Honeypot anti-spam -->
+            <div class="honeypot" aria-hidden="true">
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- Tier selection -->
+            <div class="form-field">
+              <label class="form-label">I'm applying for</label>
+              <div class="tier-selector">
+                <label class="tier-option">
+                  <input type="radio" name="tier" value="bodywork" checked>
+                  <div>
+                    <div class="tier-option-label">In-Person Bodywork Session</div>
+                    <div class="tier-option-price">$240 – $300 · Guatemala, seasonal</div>
+                  </div>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="tier" value="group">
+                  <div>
+                    <div class="tier-option-label">8-Week Group Cohort</div>
+                    <div class="tier-option-price">$1,500 – $1,800 · Virtual · Seasonal</div>
+                  </div>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="tier" value="private">
+                  <div>
+                    <div class="tier-option-label">Private 8-Week Container</div>
+                    <div class="tier-option-price">$5,000 · Virtual · 2–3 spots per quarter</div>
+                  </div>
+                </label>
+                <label class="tier-option">
+                  <input type="radio" name="tier" value="waitlist">
+                  <div>
+                    <div class="tier-option-label">Join the Waitlist</div>
+                    <div class="tier-option-price">Notify me when next cohort opens</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Name + Email -->
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="name">Full Name</label>
+                <input class="form-input" type="text" id="name" name="name" required placeholder="Your name">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-input" type="email" id="email" name="email" required placeholder="your@email.com">
+              </div>
+            </div>
+
+            <!-- Location + Occupation -->
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="location">Where are you based?</label>
+                <input class="form-input" type="text" id="location" name="location" placeholder="City, Country">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="role">What do you do?</label>
+                <input class="form-input" type="text" id="role" name="role" placeholder="Founder / Executive / Creative...">
+              </div>
+            </div>
+
+            <!-- Prompt 1 -->
+            <div class="form-field">
+              <label class="form-label" for="prompt1">What brought you here right now?</label>
+              <textarea class="form-textarea" id="prompt1" name="prompt1" required placeholder="Not what you're searching for — what's happening in your life that brought you to this page today."></textarea>
+              <p class="form-note">This question tells us about readiness. Be honest — there are no wrong answers.</p>
+            </div>
+
+            <!-- Prompt 2 -->
+            <div class="form-field">
+              <label class="form-label" for="prompt2">How would you describe your current relationship with stress and performance?</label>
+              <textarea class="form-textarea" id="prompt2" name="prompt2" required placeholder="How does your nervous system actually show up — for you, not in the way you'd frame it to a doctor."></textarea>
+            </div>
+
+            <!-- Prompt 3 -->
+            <div class="form-field">
+              <label class="form-label" for="prompt3">What would be different in your life if your nervous system was fully resourced?</label>
+              <textarea class="form-textarea" id="prompt3" name="prompt3" placeholder="Be specific. This helps Ian understand your desired outcome and confirms you know what you're asking for."></textarea>
+            </div>
+
+            <!-- Previous work -->
+            <div class="form-field">
+              <label class="form-label" for="previous">What have you tried before? (Optional)</label>
+              <textarea class="form-textarea" id="previous" name="previous" style="min-height: 80px;" placeholder="Therapy, coaching, plant medicine, meditation, other bodywork — brief notes on what's worked and what hasn't."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit-area">
+              <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem;">
+                Submit Application
+              </button>
+              <p class="form-note" style="margin-top: var(--s-4);">
+                By submitting, you confirm you've read about the relevant offering and understand
+                this is a mutual fit assessment. No payment is collected at this stage.
+                Ian reviews all applications personally within 48 hours.
+              </p>
+            </div>
+
+          </form>
+
+          <!-- Success state (hidden by default) -->
+          <div id="form-success" class="hidden" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h2 style="font-family: var(--font-serif); font-style: italic; font-size: 2rem; color: var(--dark); margin-bottom: var(--s-4);">Application received.</h2>
+            <p style="color: rgba(8,14,10,0.65); font-size: 0.95rem; max-width: 44ch; margin: 0 auto var(--s-6); line-height: 1.8;">
+              Ian will review your application and respond personally within 48 hours.
+              In the meantime, follow <a href="https://instagram.com/yourehealed" style="color: var(--terracotta);">@yourehealed</a> for nervous system content.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Adventure Health</div>
+          <p class="footer-tagline">
+            Clinical nervous system regulation for high achievers. Restore regulation without sacrificing your edge.
+          </p>
+          <a href="https://instagram.com/yourehealed" class="footer-social" target="_blank" rel="noopener noreferrer">
+            @yourehealed on Instagram
+          </a>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="work-with-me.html">The Work</a></li>
+            <li><a href="bodywork.html">In-Person Bodywork</a></li>
+            <li><a href="group-cohort.html">Group Cohort</a></li>
+            <li><a href="private-container.html">Private Container</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com/yourehealed" target="_blank" rel="noopener noreferrer">@yourehealed</a></li>
+            <li><a href="apply.html">Book a Session</a></li>
+            <li><a href="apply.html">Join the Waitlist</a></li>
+          </ul>
+          <div style="margin-top: var(--s-8);">
+            <div class="footer-col-title">Base</div>
+            <p style="font-size: 0.82rem; color: rgba(242,237,227,0.4); line-height: 1.6;">
+              San Marcos La Laguna<br>Lake Atitlan, Guatemala<br>
+              <span style="font-size: 0.75rem; opacity: 0.7;">Seasonally based · Globally accessible</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copyright">© 2026 Adventure Health. All rights reserved.</span>
+        <span class="footer-location">San Marcos La Laguna, Guatemala</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Form submission handler
+    document.getElementById('application-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const honeypot = this.querySelector('[name="website"]');
+      if (honeypot && honeypot.value) return; // Bot protection
+      this.style.display = 'none';
+      const success = document.getElementById('form-success');
+      success.style.display = 'block';
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  </script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const tier = params.get('tier');
+    if (tier) {
+      const radio = document.querySelector(`input[name="tier"][value="${tier}"]`);
+      if (radio) radio.checked = true;
+    }
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/animations.js"></script>
+
+</body>
+</html>

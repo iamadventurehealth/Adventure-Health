@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Health — Nervous System Regulation for High Achievers</title>
+  <meta name="description" content="Trauma-informed clinical nervous system regulation for high achievers who refuse to choose between performance and presence. Somatic bodywork, group cohorts, and private containers with Ian — RN, 20+ years bodywork, based in Lake Atitlan, Guatemala.">
+  <link rel="canonical" href="https://adventurehealth.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- SEO / Social -->
+  <meta property="og:title" content="Adventure Health — Restore Regulation Without Sacrificing Your Edge">
+  <meta property="og:description" content="Clinical-mystical nervous system work for high achievers. Ian brings 20+ years of somatic bodywork and RN-level clinical depth to help you regulate and lead without burning out.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ian",
+    "jobTitle": "Trauma-Informed Nervous System & Performance Optimization Specialist",
+    "description": "Registered Nurse and 20+ year somatic bodywork practitioner offering clinical nervous system regulation for high achievers. Based seasonally in San Marcos La Laguna, Guatemala.",
+    "url": "https://adventurehealth.com",
+    "sameAs": ["https://instagram.com/yourehealed"],
+    "knowsAbout": ["nervous system regulation", "somatic bodywork", "KeyRay Therapy", "trauma integration", "polyvagal theory", "burnout recovery"],
+    "hasCredential": [
+      {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": "Registered Nurse (RN)"},
+      {"@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "name": "KeyRay Therapy"}
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Marcos La Laguna",
+      "addressRegion": "Sololá",
+      "addressCountry": "GT"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/global.css">
+
+  <style>
+    /* Page-specific overrides */
+    .hero {
+      min-height: 100svh;
+      align-items: center;
+    }
+
+    /* Hero background with a photograph feel using gradients + texture */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse at 20% 70%, rgba(59, 84, 56, 0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(27, 35, 20, 0.5) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 95%, rgba(8, 14, 10, 0.9) 0%, transparent 50%),
+        linear-gradient(155deg, #0A1A0D 0%, #060E07 45%, #050B06 100%);
+    }
+
+    /* Organic grid overlay (mimics canopy / foliage light) */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 2px,
+          rgba(59, 84, 56, 0.025) 2px,
+          rgba(59, 84, 56, 0.025) 3px
+        );
+      pointer-events: none;
+    }
+
+    /* Circular glow — feels like dappled light through trees */
+    .hero-glow {
+      position: absolute;
+      top: 15%;
+      right: 15%;
+      width: clamp(300px, 45vw, 600px);
+      aspect-ratio: 1;
+      background: radial-gradient(ellipse, rgba(59, 84, 56, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hero image when available */
+    .hero-bg.has-image img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      mix-blend-mode: luminosity;
+      opacity: 0.35;
+    }
+
+    /* Lake Atitlan decorative element on location section */
+    .location-visual::before {
+      content: '';
+      position: absolute;
+      bottom: 30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(160, 133, 72, 0.4), transparent);
+    }
+
+    /* Location visual atmospheric line/mountain silhouette effect */
+    .location-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 80%, rgba(160, 133, 72, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 30% 40%, rgba(59, 84, 56, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 20%, rgba(59, 84, 56, 0.2) 0%, transparent 45%);
+    }
+
+    /* Credential dots */
+    .credential-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* Pull quote marker */
+    .pull-quote-marker {
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--terracotta);
+      margin-bottom: var(--s-4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html" class="navbar-logo">
+      Adventure Health
+      <span>Nervous System Regulation</span>
+    </a>
+
+    <ul class="navbar-nav" role="list">
+      <li><a href="philosophy.html">Philosophy</a></li>
+      <li><a href="work-with-me.html">The Work</a></li>
+      <li><a href="bodywork.html">Bodywork</a></li>
+      <li><a href="group-cohort.html">Group Cohort</a></li>
+      <li><a href="private-container.html">Private</a></li>
+      <li><a href="apply.html" class="navbar-cta">Apply</a></li>
+    </ul>
+
+    <button class="navbar-menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <a href="philosophy.html">Philosophy</a>
+    <a href="work-with-me.html">The Work</a>
+    <a href="bodywork.html">Bodywork</a>
+    <a href="group-cohort.html">Group Cohort</a>
+    <a href="private-container.html">Private Container</a>
+    <a href="apply.html">Apply</a>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="hero" aria-label="Hero section">
+    <div class="hero-bg">
+      <!--
+        IMAGE PLACEHOLDER: Replace with a cinematic photo of Lake Atitlan, Guatemala.
+        Ideal: misty morning on the lake, dark forest edge, or volcanic landscape.
+        Pexels search: "lake atitlan" or "guatemala volcano"
+        Add class "has-image" to .hero-bg and insert:
+        <img src="path/to/hero-image.jpg" alt="">
+      -->
+      <div class="hero-glow"></div>
+    </div>
+
+    <div class="hero-vignette"></div>
+
+    <div class="hero-content">
+      <div class="hero-label">
+        Nervous System Sovereignty
+      </div>
+
+      <h1 class="hero-headline">
+        Restore Regulation.<br>Maintain Your Edge.
+      </h1>
+
+      <p class="hero-sub">
+        Trauma-informed nervous system support for high achievers. Not a retreat from performance — the foundation of it.
+      </p>
+
+      <div class="hero-actions">
+        <a href="work-with-me.html" class="btn btn-primary">Explore the Work</a>
+        <a href="apply.html" class="btn btn-outline">Begin the Application</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Duplicated for seamless loop -->
+      <div class="marquee-item"><span class="marquee-dot"></span> Nervous System Regulation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Somatic Bodywork</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Clinical Depth</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Embodied Wisdom</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Lake Atitlan, Guatemala</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> 20 Years of Practice</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> RN-Certified</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> KeyRay Therapy</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Performance Sustainability</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Sacred Integration</div>
+      <!-- Duplicate for loop -->
+      <div class="marquee-item"><span class="marquee-dot"></span> Nervous System Regulation</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Somatic Bodywork</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Clinical Depth</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Embodied Wisdom</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Lake Atitlan, Guatemala</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> 20 Years of Practice</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> RN-Certified</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> KeyRay Therapy</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Performance Sustainability</div>
+      <div class="marquee-item"><span class="marquee-dot"></span> Sacred Integration</div>
+    </div>
+  </div>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="stats-section" aria-label="Credentials">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" data-count="20" data-suffix="+">20+</span>
+          <span class="stat-label">Years of Bodywork</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="10" data-suffix="+">10+</span>
+          <span class="stat-label">Years Clinical Nursing</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">RN</span>
+          <span class="stat-label">Clinical Credential</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" style="font-size: clamp(1.5rem, 3vw, 2.5rem); font-style: normal;">Atitlan</span>
+          <span class="stat-label">Guatemala Base</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PHILOSOPHY TEASER ===================== -->
+  <section class="philosophy-section" id="philosophy-teaser" aria-label="Philosophy">
+    <div class="container">
+
+      <div class="philosophy-statement">
+        Clinical depth meets embodied wisdom meets sacred geography.
+      </div>
+
+      <div class="philosophy-cols">
+        <div class="philosophy-col">
+          <h3>The Science</h3>
+          <p>
+            The nervous system isn't abstract. It's anatomy — the vagus nerve, the window of tolerance,
+            polyvagal states. Ten years of high-acuity nursing and twenty years of hands-on bodywork
+            produce a practitioner who can name what's happening in your system with precision, not
+            just intuition.
+          </p>
+          <br>
+          <a href="philosophy.html" class="btn-ghost" style="color: var(--terracotta); font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; display: inline-flex; align-items: center; gap: 8px;">
+            Read the Philosophy
+          </a>
+        </div>
+        <div class="philosophy-col">
+          <h3>The Mystery</h3>
+          <p>
+            The body holds more than any scan can measure. Ian works from a base in San Marcos La Laguna —
+            what the Maya tradition calls the sacral chakra of the earth. The location isn't incidental.
+            The work is clinical. The context is sacred. Neither cancels the other.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== WHAT YOU'RE CARRYING ===================== -->
+  <section class="section" style="background: var(--dark);" id="connection" aria-label="Who this is for">
+    <div class="container-sm" style="text-align: center;">
+
+      <div class="section-eyebrow" style="justify-content: center; margin-bottom: var(--s-8);">
+        <span class="eyebrow-line"></span>
+        <span class="t-label" style="color: var(--mist);">Who This Is For</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h2 class="reveal-up" style="font-family: var(--font-serif); font-weight: 300; font-style: italic; font-size: clamp(1.75rem, 4vw, 3rem); color: var(--cream); line-height: 1.2; margin-bottom: var(--s-8);">
+        "I can't perform like this forever.<br>But I don't know how to stop<br>without falling apart."
+      </h2>
+
+      <p class="t-body-lg reveal-up" style="color: var(--mist); max-width: 52ch; margin: 0 auto var(--s-10);">
+        If that sentence lands somewhere real in you — this is burnout recovery for high performers who refuse to choose between regulation and performance. Your nervous system learned to survive by staying on. We're going to teach it that it's safe to come down, without losing your edge.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); max-width: 680px; margin: 0 auto;" class="reveal-up">
+        <div style="background: var(--forest); border: 1px solid rgba(242,237,227,0.07); border-radius: 8px; padding: var(--s-6);">
+          <div class="t-label" style="color: var(--sage-light); margin-bottom: var(--s-3);">Overclocked Founder</div>
+          <p style="font-size: 0.85rem; color: var(--mist); line-height: 1.65;">Your identity is fused with your work. The moment your body starts pushing back — that's the signal.</p>
+        </div>
+        <div style="background: var(--forest); border: 1px solid rgba(242,237,227,0.07); border-radius: 8px; padding: var(--s-6);">
+          <div class="t-label" style="color: var(--sage-light); margin-bottom: var(--s-3);">Corporate Athlete</div>
+          <p style="font-size: 0.85rem; color: var(--mist); line-height: 1.65;">You function at the highest level. The cost is invisible until it isn't. Clinical grounding is what makes this real.</p>
+        </div>
+        <div style="background: var(--forest); border: 1px solid rgba(242,237,227,0.07); border-radius: 8px; padding: var(--s-6);">
+          <div class="t-label" style="color: var(--sage-light); margin-bottom: var(--s-3);">High-Performing Creative</div>
+          <p style="font-size: 0.85rem; color: var(--mist); line-height: 1.65;">You feel everything deeply and have learned to override it. Sensitivity and capacity can coexist.</p>
+        </div>
+        <div style="background: var(--forest); border: 1px solid rgba(242,237,227,0.07); border-radius: 8px; padding: var(--s-6);">
+          <div class="t-label" style="color: var(--sage-light); margin-bottom: var(--s-3);">The Seeker Who's Done Seeking</div>
+          <p style="font-size: 0.85rem; color: var(--mist); line-height: 1.65;">You've done the work. What's been missing is a practitioner who speaks both languages fluently.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== THE WORK ===================== -->
+  <section class="offers-section" id="the-work" aria-label="Services">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="t-label" style="color: var(--mist);">The Work</span>
+        </div>
+        <h2 style="font-family: var(--font-serif); font-weight: 300; font-style: italic; color: var(--cream); font-size: clamp(2rem, 4vw, 3rem);">
+          Three paths, one direction.
+        </h2>
+        <p style="color: var(--mist); font-size: 0.93rem; max-width: 52ch; margin-top: var(--s-4);">
+          Every offering is designed to be nomadic — accessible from anywhere. In-person bodywork is available seasonally in Guatemala.
+        </p>
+      </div>
+
+      <div class="offers-grid">
+
+        <!-- Tier 1: Bodywork -->
+        <div class="offer-card">
+          <div>
+            <div class="offer-tier">Tier 1 — In Person</div>
+          </div>
+          <h3 class="offer-title">Nervous System Reset<br>Bodywork Session</h3>
+          <p class="offer-description">
+            Two hours of nervous system reset bodywork combining KeyRay Therapy, trauma integration, and hands-on re-education. Not massage. Precision.
+          </p>
+          <div class="offer-features">
+            <div class="offer-feature">2-hour minimum session</div>
+            <div class="offer-feature">Physical bodywork + trauma integration</div>
+            <div class="offer-feature">Regulation and integration retreat support</div>
+            <div class="offer-feature">Seasonal — San Marcos La Laguna, Guatemala</div>
+          </div>
+          <div class="offer-price">$240 – $300 per session</div>
+          <a href="bodywork.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Learn More</a>
+        </div>
+
+        <!-- Tier 2: Group Cohort -->
+        <div class="offer-card" style="border-color: rgba(184, 101, 90, 0.3);">
+          <div>
+            <div class="offer-tier" style="color: var(--terracotta);">Tier 2 — Group · Seasonal</div>
+          </div>
+          <h3 class="offer-title">Nervous System<br>Stabilization Cohort</h3>
+          <p class="offer-description">
+            8 weeks with a small cohort of high achievers who are still functional but dysregulated. Skill-building. Not a support group. Not therapy. A training container.
+          </p>
+          <div class="offer-features">
+            <div class="offer-feature">8-week program, one 90-min call per week</div>
+            <div class="offer-feature">Capped at 8–10 participants</div>
+            <div class="offer-feature">Application required</div>
+            <div class="offer-feature">Includes nervous system tracking framework</div>
+          </div>
+          <div class="offer-price">$1,500 – $1,800</div>
+          <a href="group-cohort.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Apply for Next Cohort</a>
+        </div>
+
+        <!-- Tier 3: Private Container -->
+        <div class="offer-card">
+          <div>
+            <div class="offer-tier">Tier 3 — Private · High-Ticket</div>
+          </div>
+          <h3 class="offer-title">Private 8-Week<br>Container</h3>
+          <p class="offer-description">
+            For leaders ready for identity-level recalibration. Weekly 1:1 sessions, personalized nervous system mapping, direct access. This is the depth tier.
+          </p>
+          <div class="offer-features">
+            <div class="offer-feature">Weekly 60-min 1:1 sessions</div>
+            <div class="offer-feature">Deep trauma integration + nervous system mapping</div>
+            <div class="offer-feature">Direct access container</div>
+            <div class="offer-feature">2–3 spots available per quarter</div>
+          </div>
+          <div class="offer-price">$5,000</div>
+          <a href="private-container.html" class="btn btn-outline" style="width: 100%; justify-content: center;">Apply for Private Work</a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT IAN ===================== -->
+  <section class="about-section" id="about" aria-label="About Ian">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image">
+          <img src="img/ian-profile.jpg" alt="Ian — Trauma-Informed Nervous System & Performance Optimization Specialist" style="width:100%; height:100%; object-fit:cover; object-position: center 15%;">
+        </div>
+
+        <div class="about-content">
+          <div class="about-eyebrow">About Ian</div>
+
+          <h2 class="about-headline">
+            Two decades of<br>reading the body's<br>language.
+          </h2>
+
+          <p class="about-body">
+            Ian came to somatic work through clinical nursing — ten years in high-acuity environments
+            including trauma, burn, pediatric, and multi-system care. When your work is keeping people
+            alive in crisis, you learn the nervous system in ways no classroom teaches.
+          </p>
+
+          <p class="about-body">
+            Twenty years of hands-on bodywork layered on top of that clinical foundation produced
+            something rare: a practitioner who can name what's happening in your system with anatomical
+            precision and hold the depth of what the body carries with genuine reverence.
+          </p>
+
+          <div class="credential-list">
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>Registered Nurse (RN)</strong> — 10+ years in high-acuity clinical care</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>20+ Years of Somatic Bodywork</strong> — deep pattern recognition across thousands of sessions</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>KeyRay Therapy Trained</strong> — precision nervous system re-education</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>Based in San Marcos La Laguna, Guatemala</strong> — seasonally, with global reach</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>Cancer Survivor</strong> — lived experience of nervous system recovery under extreme duress</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>Wilderness First Responder</strong> — trained for high-stakes environments</span>
+            </div>
+            <div class="credential-item">
+              <span class="credential-marker"></span>
+              <span><strong>Vulnerable Populations Experience</strong> — deep care across diverse, high-need contexts</span>
+            </div>
+          </div>
+
+          <a href="philosophy.html" class="btn btn-dark">Read Ian's Philosophy</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUOTE BREAK ===================== -->
+  <div style="background: var(--forest-mid); padding: var(--s-24) 0; border-top: 1px solid rgba(242,237,227,0.05); border-bottom: 1px solid rgba(242,237,227,0.05);">
+    <div class="container-sm" style="text-align: center;">
+      <span class="pull-quote-marker" style="margin: 0 auto var(--s-4);"></span>
+      <blockquote class="t-quote reveal-up" style="color: var(--cream); max-width: 26ch; margin: 0 auto;">
+        "Regulation isn't the absence of intensity. It's the capacity to move through it without losing yourself."
+      </blockquote>
+      <p style="margin-top: var(--s-4); font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist);">— Ian</p>
+    </div>
+  </div>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="testimonials-section" id="testimonials" aria-label="Testimonials">
+    <div class="container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="t-label" style="color: var(--mist);">From Clients</span>
+        </div>
+        <h2 style="font-family: var(--font-serif); font-weight: 300; font-style: italic; color: var(--cream); font-size: clamp(1.8rem, 4vw, 2.75rem);">
+          What regulation looks like.
+        </h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            Came in running on fumes and calling it discipline. Left actually recovering — not just managing. More regulated, less reactive in situations that used to flatten me.
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Reported Outcome</span>
+            <span class="testimonial-role">Founder · Bodywork Client</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            For the first time in years, accessing rest without feeling like falling behind. The distinction between suppression and regulation changed how I lead, how I sleep, and how I show up.
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Reported Outcome</span>
+            <span class="testimonial-role">Executive · Group Cohort</span>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            Done therapy, breathwork, plant medicine — none of it got underneath the pattern the way this did. The clinical grounding is what made it trustable. Safer in my body than I've been in a decade.
+          </p>
+          <div class="testimonial-author">
+            <span class="testimonial-name">Reported Outcome</span>
+            <span class="testimonial-role">Creative Director · Private Container</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LOCATION ===================== -->
+  <section class="location-section" id="location" aria-label="Location">
+    <div class="container">
+      <div class="location-inner">
+
+        <div class="location-visual">
+          <img src="img/lake-atitlan.jpg" alt="Lake Atitlan, Guatemala — volcanic peaks rising from the water" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: center; z-index:0;">
+          <div class="location-label-tag">San Marcos La Laguna · Guatemala</div>
+        </div>
+
+        <div>
+          <div class="section-eyebrow" style="margin-bottom: var(--s-4);">
+            <span class="eyebrow-line"></span>
+            <span class="t-label" style="color: var(--mist);">Where the Work Lives</span>
+          </div>
+
+          <h2 class="location-headline reveal-left">
+            The sacral chakra<br>of the earth.
+          </h2>
+
+          <p class="location-body reveal-left" style="transition-delay: 0.1s;">
+            Lake Atitlan sits at the junction of three volcanic peaks in the Guatemalan highlands.
+            The Maya tradition regards San Marcos as one of the earth's primary energy centers —
+            a place of natural regulation and ceremonial depth.
+          </p>
+
+          <p class="location-body reveal-left" style="transition-delay: 0.2s;">
+            Ian is seasonally based here. In-person bodywork sessions are available when he's on
+            location. The group cohort and private container are delivered virtually — accessible
+            from anywhere.
+          </p>
+
+          <div style="display: flex; gap: var(--s-4); flex-wrap: wrap;" class="reveal-left">
+            <span class="pill">Lake Atitlan Region</span>
+            <span class="pill">Virtual Programs Available</span>
+            <span class="pill">Retreat Partnerships Globally</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APPLICATION CTA ===================== -->
+  <section class="apply-section" id="apply" aria-label="Apply">
+    <div class="container-sm">
+
+      <div class="apply-eyebrow">The Next Step</div>
+
+      <h2 class="apply-headline">
+        Your nervous system has been running the threat protocol long enough.
+      </h2>
+
+      <p class="apply-sub">
+        This isn't about slowing down. It's about building the capacity to sustain the pace
+        you've chosen — without it costing you your body, your relationships, or your edge.
+        Apply for a session, or join the waitlist for the next cohort.
+      </p>
+
+      <a href="apply.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 0.8rem;">
+        Begin the Application
+      </a>
+
+      <p style="margin-top: var(--s-6); font-size: 0.8rem; color: rgba(242,237,227,0.35);">
+        Applications reviewed within 48 hours. Ian personally responds to each one.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="footer-logo">Adventure Health</div>
+          <p class="footer-tagline">
+            Clinical nervous system regulation for high achievers. Restore regulation without sacrificing your edge.
+          </p>
+          <a href="https://instagram.com/yourehealed" class="footer-social" target="_blank" rel="noopener noreferrer">
+            @yourehealed on Instagram
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><a href="philosophy.html">Philosophy</a></li>
+            <li><a href="work-with-me.html">The Work</a></li>
+            <li><a href="bodywork.html">In-Person Bodywork</a></li>
+            <li><a href="group-cohort.html">Group Cohort</a></li>
+            <li><a href="private-container.html">Private Container</a></li>
+            <li><a href="apply.html">Apply</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="https://instagram.com/yourehealed" target="_blank" rel="noopener noreferrer">@yourehealed</a></li>
+            <li><a href="apply.html">Book a Session</a></li>
+            <li><a href="apply.html">Join the Waitlist</a></li>
+          </ul>
+          <div style="margin-top: var(--s-8);">
+            <div class="footer-col-title">Base</div>
+            <p style="font-size: 0.82rem; color: rgba(242,237,227,0.4); line-height: 1.6;">
+              San Marcos La Laguna<br>Lake Atitlan, Guatemala<br>
+              <span style="font-size: 0.75rem; opacity: 0.7;">Seasonally based · Globally accessible</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copyright">© 2026 Adventure Health. All rights reserved.</span>
+        <span class="footer-location">San Marcos La Laguna, Guatemala</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Animations -->
+  <script src="js/animations.js"></script>
+
+</body>
+</html>
