@@ -26,3 +26,4 @@ The live site at https://www.adventurehealth.info. It is plain HTML, CSS and Jav
 - Search engines: `sitemap.xml`, `robots.txt`
 
 If something breaks, any earlier version can be restored from the Deployments page in Vercel, or by reverting the commit on GitHub.
+Publishing test, 2026-12-10
