@@ -312,12 +312,11 @@ function showCrisis() {
   const box = $("#portal-step");
   box.innerHTML = "";
   box.appendChild(el("div", { class: "portal-crisis" },
-    el("h2", { class: "portal-q", text: "Please reach out for help now", tabindex: "-1" }),
+    el("h2", { class: "portal-q", text: "Please get help now", tabindex: "-1" }),
     el("p", { text: "If you are in danger or thinking about harming yourself, call your local emergency number now (911 in the US). In the US you can also call or text 988, the Suicide and Crisis Lifeline, any time." }),
-    el("p", { text: "You can also contact Ian directly. This page is not an emergency service." }),
+    el("p", { text: "Please get help right now from emergency services or a crisis line. Ian cannot respond quickly or reliably enough to help in an emergency, and this page is not an emergency service." }),
     el("div", { class: "portal-nav" },
-      el("a", { class: "btn btn-primary", href: window.AH_talkHref("I need support"), text: "Contact Ian" }),
-      el("button", { type: "button", class: "portal-back", onclick: () => { stepIndex++; renderStep(); } }, "I'm safe, continue")
+      el("button", { type: "button", class: "portal-back", onclick: () => { stepIndex++; renderStep(); } }, "I'm not in crisis, continue")
     )
   ));
   box.querySelector(".portal-q").focus();
@@ -449,7 +448,7 @@ function send(result, statusEl) {
       body: JSON.stringify({ _subject: subject, email: answers.email, name: answers.name, summary: text, flags: result.flags.join("; ") })
     }).then((r) => {
       if (!r.ok) throw new Error("send failed");
-      statusEl.textContent = "Your results are with Ian and the team. They will follow up where it makes sense.";
+      statusEl.textContent = "Your results are with Ian and the team. They will follow up where it makes sense, as soon as they can.";
     }).catch(() => {
       statusEl.textContent = "";
       statusEl.appendChild(el("span", { text: "Something went wrong sending your results. " }));
@@ -525,6 +524,7 @@ function showResults(withContact) {
     status.appendChild(el("a", { href: mailto(window.AH_CONFIG || {}, "Next step evaluation", summaryText(result)), text: "Send it to him" }));
   }
   nextBox.appendChild(el("p", { text: "Not sure about any of this? " }, el("a", { href: window.AH_talkHref("Talking through my next step"), text: "Talk with Ian" })));
+  nextBox.appendChild(el("p", { class: "portal-small", text: "Ian replies as soon as he can, but reply times aren't guaranteed. In a crisis or emergency, call your local emergency number." }));
   box.appendChild(nextBox);
 
   box.appendChild(el("p", { class: "portal-small", text: "This is a guide to next steps, not a medical or psychological assessment." }));
