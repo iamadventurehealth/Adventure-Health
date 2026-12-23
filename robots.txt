@@ -10,4 +10,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://adventurehealth.com/sitemap.xml
+Sitemap: https://www.adventurehealth.info/sitemap.xml

@@ -1,0 +1,203 @@
+/* =========================================
+   ADVENTURE HEALTH — PORTAL STYLES
+   Shared by the home page, the evaluation and the pathway pages.
+   Uses the colours and fonts from global.css.
+   ========================================= */
+
+/* The menu has more links now, so switch to the mobile menu a bit earlier */
+@media (max-width: 1100px) {
+  .navbar-nav { display: none; }
+  .navbar-menu-btn { display: flex; }
+}
+
+/* ---------- Page hero for inner pages ---------- */
+.page-hero {
+  min-height: 52vh;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s-32) 0 var(--s-16);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 40% 40%, rgba(184, 101, 90, 0.14), transparent 55%),
+    radial-gradient(ellipse at 70% 70%, rgba(59, 84, 56, 0.25), transparent 55%),
+    linear-gradient(160deg, #0C1A10 0%, #060E07 100%);
+}
+.page-hero.has-image img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.28; z-index: 0;
+}
+.page-hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+  background: linear-gradient(to top, var(--dark), transparent); z-index: 1;
+}
+.page-hero .container { position: relative; z-index: 2; width: 100%; }
+.page-hero h1 {
+  font-family: var(--font-serif); font-weight: 300; font-style: italic;
+  color: var(--cream); font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.05;
+  margin: var(--s-4) 0 var(--s-6); max-width: 18ch;
+}
+.page-hero p { color: var(--mist); max-width: 56ch; font-size: 1rem; line-height: 1.7; }
+
+.ah-eyebrow {
+  font-family: var(--font-label); font-size: 0.65rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-light);
+}
+.ah-h2 {
+  font-family: var(--font-serif); font-weight: 300; font-style: italic;
+  color: var(--cream); font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.15;
+  margin: var(--s-3) 0 var(--s-4);
+}
+.ah-lead { color: var(--mist); max-width: 58ch; line-height: 1.7; }
+.ah-section { padding: var(--s-24) 0; background: var(--dark); }
+.ah-section.alt { background: var(--forest); }
+.ah-hint { margin-top: var(--s-4); font-size: 0.8rem; color: rgba(242,237,227,0.45); }
+
+/* ---------- "Where are you right now?" doors ---------- */
+.ah-doors {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4);
+  margin-top: 2.5rem;
+}
+.ah-door {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6);
+  min-height: 180px; padding: var(--s-6);
+  background: var(--forest); border: 1px solid rgba(242,237,227,0.08); border-radius: var(--r-md);
+  color: var(--cream); transition: border-color var(--dur-fast), transform var(--dur-fast);
+}
+.ah-section.alt .ah-door { background: var(--dark); }
+.ah-door:hover { border-color: rgba(184,101,90,0.55); transform: translateY(-2px); }
+.ah-door-title { font-family: var(--font-serif); font-size: 1.45rem; font-style: italic; line-height: 1.2; }
+.ah-door-go {
+  font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--terracotta-light);
+}
+
+/* ---------- The path (three phases) ---------- */
+.ah-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-top: 2.5rem; }
+.ah-phase {
+  padding: var(--s-6); border-top: 2px solid var(--sage); background: rgba(242,237,227,0.02);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+.ah-phase:first-child { border-top-color: var(--terracotta); }
+.ah-phase-num { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); }
+.ah-phase h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--cream); margin: var(--s-2) 0 var(--s-3); font-weight: 400; }
+.ah-phase p { color: var(--mist); font-size: 0.9rem; line-height: 1.65; }
+.ah-flow {
+  margin-top: var(--s-8); font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--sand);
+}
+
+/* ---------- Cards for the network and pathway pages ---------- */
+.ah-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); margin-top: 2.5rem; }
+.ah-cards.two { grid-template-columns: repeat(2, 1fr); }
+.ah-card {
+  display: flex; flex-direction: column; gap: var(--s-3);
+  padding: var(--s-6); background: var(--forest); border: 1px solid rgba(242,237,227,0.08);
+  border-radius: var(--r-md);
+}
+.ah-section.alt .ah-card { background: var(--dark); }
+.ah-card h3 { font-family: var(--font-serif); font-size: 1.4rem; color: var(--cream); font-weight: 400; line-height: 1.2; }
+.ah-card p { color: var(--mist); font-size: 0.9rem; line-height: 1.65; flex: 1; }
+.ah-card .btn-ghost, .portal-match .btn-ghost {
+  color: var(--terracotta-light); font-family: var(--font-label); font-size: 0.68rem;
+  letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; align-self: flex-start;
+}
+.ah-tag { align-self: flex-start; }
+.ah-list { margin: var(--s-6) 0 0; display: grid; gap: var(--s-3); max-width: 62ch; }
+.ah-list li { color: var(--mist); line-height: 1.6; padding-left: var(--s-6); position: relative; }
+.ah-list li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 10px; height: 1px; background: var(--terracotta); }
+.ah-actions { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-8); }
+.ah-note { margin-top: var(--s-6); font-size: 0.82rem; color: rgba(242,237,227,0.5); max-width: 62ch; line-height: 1.6; }
+
+/* ---------- The evaluation ---------- */
+.portal-wrap { max-width: 760px; margin: 0 auto; }
+.portal-card {
+  background: var(--forest); border: 1px solid rgba(242,237,227,0.08); border-radius: var(--r-md);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.portal-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); margin-bottom: var(--s-6); }
+.portal-count { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mist); }
+.portal-progress { height: 3px; background: rgba(242,237,227,0.08); border-radius: 3px; overflow: hidden; flex: 1; max-width: 260px; }
+.portal-progress span { display: block; height: 100%; width: 0; background: var(--terracotta); transition: width var(--dur-med) var(--ease-out); }
+.portal-q {
+  font-family: var(--font-serif); font-weight: 400; font-style: italic; color: var(--cream);
+  font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; margin-bottom: var(--s-3); outline: none;
+}
+.portal-help { color: var(--mist); font-size: 0.9rem; margin-bottom: var(--s-6); line-height: 1.6; }
+.portal-options { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+.portal-options-grid { grid-template-columns: repeat(2, 1fr); }
+.portal-options-row { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: var(--s-2); }
+.portal-option {
+  text-align: left; padding: 1rem 1.2rem; min-height: 52px;
+  background: rgba(242,237,227,0.03); color: var(--cream); font-family: var(--font-sans); font-size: 0.95rem;
+  border: 1px solid rgba(242,237,227,0.12); border-radius: var(--r-md); cursor: pointer;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.portal-option:hover { border-color: rgba(242,237,227,0.35); }
+.portal-option.is-on { border-color: var(--terracotta); background: rgba(184,101,90,0.14); }
+.portal-option:focus-visible, .portal-back:focus-visible, .portal-skip:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+.portal-part { margin-top: var(--s-6); }
+.portal-part-label { color: var(--cream); font-size: 0.92rem; }
+.portal-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-8); flex-wrap: wrap; }
+.portal-nav .btn[disabled] { opacity: 0.35; pointer-events: none; }
+.portal-back, .portal-skip {
+  background: none; border: none; color: var(--mist); cursor: pointer; padding: 0.5rem 0;
+  font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.portal-skip { display: block; margin-top: var(--s-4); text-decoration: underline; text-underline-offset: 4px; }
+.portal-back:hover, .portal-skip:hover { color: var(--cream); }
+.portal-form { margin-top: var(--s-6); display: grid; gap: var(--s-4); }
+.portal-field label { display: block; color: var(--mist); font-size: 0.82rem; margin-bottom: var(--s-2); }
+.portal-input {
+  width: 100%; padding: 0.9rem 1rem; background: rgba(242,237,227,0.04); color: var(--cream);
+  border: 1px solid rgba(242,237,227,0.15); border-radius: var(--r-md); font-size: 1rem; font-family: var(--font-sans);
+}
+.portal-input:focus { outline: none; border-color: var(--sand); }
+.portal-consent { display: flex; gap: var(--s-3); align-items: flex-start; color: var(--mist); font-size: 0.85rem; line-height: 1.55; }
+.portal-consent input { margin-top: 4px; accent-color: var(--terracotta); width: 18px; height: 18px; flex-shrink: 0; }
+.portal-error { color: var(--terracotta-light); font-size: 0.85rem; min-height: 1.2em; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.portal-crisis p { color: var(--cream); line-height: 1.7; margin-bottom: var(--s-4); }
+.portal-eyebrow { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-light); margin: var(--s-8) 0 var(--s-3); }
+.portal-phase { margin-top: var(--s-4); padding: var(--s-6); border-left: 2px solid var(--terracotta); background: rgba(184,101,90,0.07); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.portal-phase .portal-eyebrow { margin-top: 0; }
+.portal-phase h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--cream); font-weight: 400; margin-bottom: var(--s-2); }
+.portal-phase p { color: var(--mist); line-height: 1.65; }
+.portal-today .btn { margin-top: var(--s-1); }
+.portal-matches { display: grid; gap: var(--s-3); }
+.portal-match { padding: 1.25rem var(--s-6); border: 1px solid rgba(242,237,227,0.1); border-radius: var(--r-md); display: grid; gap: var(--s-2); }
+.portal-match h3 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--cream); font-weight: 400; }
+.portal-match p { color: var(--mist); font-size: 0.9rem; line-height: 1.6; }
+.portal-next p { color: var(--mist); line-height: 1.7; margin-bottom: var(--s-3); }
+.portal-next a:not(.btn) { color: var(--sand); text-decoration: underline; text-underline-offset: 3px; }
+.portal-status .btn { margin: var(--s-2) 0; }
+.portal-small { display: block; font-size: 0.8rem; color: rgba(242,237,227,0.5); margin-top: var(--s-4); line-height: 1.55; }
+.portal-note { padding: var(--s-4) 1.25rem; border-radius: var(--r-md); background: rgba(160,133,72,0.12); color: var(--cream); line-height: 1.6; margin: var(--s-4) 0; }
+.portal-crisis-line { text-align: center; margin-top: var(--s-6); font-size: 0.8rem; color: rgba(242,237,227,0.5); }
+
+/* ---------- Simple forms on pathway pages ---------- */
+.ah-form { display: grid; gap: var(--s-4); max-width: 620px; margin-top: var(--s-8); }
+.ah-form label { display: block; color: var(--mist); font-size: 0.82rem; margin-bottom: var(--s-2); }
+.ah-form textarea.portal-input { min-height: 120px; resize: vertical; }
+.ah-form select.portal-input { appearance: auto; }
+.ah-form-status { color: var(--mist); font-size: 0.9rem; line-height: 1.6; }
+.ah-form-status a { color: var(--sand); text-decoration: underline; }
+
+/* ---------- Footer with four columns ---------- */
+.footer-grid.ah-footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .ah-doors, .ah-cards, .ah-phases { grid-template-columns: 1fr 1fr; }
+  .footer-grid.ah-footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .ah-doors, .ah-cards, .ah-cards.two, .ah-phases, .portal-options-grid { grid-template-columns: 1fr; }
+  .ah-door { min-height: 0; }
+  .footer-grid.ah-footer-grid { grid-template-columns: 1fr; }
+  .portal-top { flex-direction: column; align-items: flex-start; }
+  .portal-progress { width: 100%; max-width: none; }
+}
+
+/* Long button labels wrap on small screens instead of running off the page */
+.portal-card .btn, .ah-actions .btn, .hero-actions .btn { white-space: normal; max-width: 100%; text-align: center; justify-content: center; }
