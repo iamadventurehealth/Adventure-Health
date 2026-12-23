@@ -130,7 +130,7 @@ const QUESTIONS = [
 const L = (window.AH_CONFIG && window.AH_CONFIG.links) || {};
 const DESTINATIONS = {
   b2a:          { title: "Burnout to Adventure", blurb: "Ian's free, self-paced course inside Holistic University. Phase 1 is rest and recovery, at your own pace.", action: "Join Holistic University free and start Phase 1", href: L.holisticUniversityJoin },
-  hu:           { title: "Holistic University", blurb: "Free courses and live sessions in bodywork, Chinese medicine, food as medicine and more, with a community of practitioners.", action: "Join Holistic University free", href: L.holisticUniversityJoin },
+  hu:           { title: "Learn and train at Holistic University", blurb: "Courses, live sessions and practitioner training in bodywork, Chinese medicine, sound healing and building a holistic practice. Free to start.", action: "Start free at Holistic University", href: L.holisticUniversityJoin },
   practitioners:{ title: "Practitioners and health centers", blurb: "Practitioners and healing centers in the Holistic University network.", action: "Explore Holistic University", href: L.holisticUniversity },
   care:         { title: "Health guidance with Ian", blurb: "For complex or ongoing health needs. Ian, a registered nurse, talks through your whole situation, works alongside your own doctors, and finds the practitioners and places that fit you.", action: "Start with a health conversation", href: "care.html" },
   call:         { title: "A conversation with Ian", blurb: "A short call to talk through where you are and what will serve you next.", action: "Book a call with Ian", href: "talk", subject: "Discovery call with Ian" },
@@ -550,6 +550,7 @@ function showResults(withContact) {
   nextBox.appendChild(status);
   send(result, status);
   nextBox.appendChild(el("p", { text: "Not sure about any of this? " }, el("a", { href: window.AH_talkHref("Talking through my next step"), text: "Talk with Ian" })));
+  nextBox.appendChild(el("p", { text: "Follow along on Instagram: " }, el("a", { href: L.instagram, target: "_blank", rel: "noopener", text: "@iamadventurehealth" })));
   nextBox.appendChild(el("p", { class: "portal-small", text: "Ian replies as soon as he can, but reply times aren't guaranteed. In a crisis or emergency, call your local emergency number." }));
   box.appendChild(nextBox);
 

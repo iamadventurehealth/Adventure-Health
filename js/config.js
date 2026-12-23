@@ -24,7 +24,8 @@ window.AH_CONFIG = {
     maestroValley: "https://maestrovalley.com",
     goToRetreats: "https://gotoretreats.com",
     googleReview: "https://g.page/r/CXvfV_fb3k76EBM/review",
-    instagram: "https://instagram.com/yourehealed"
+    instagram: "https://instagram.com/iamadventurehealth",
+    instagramPersonal: "https://instagram.com/yourehealed"
   }
 };
 
