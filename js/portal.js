@@ -74,7 +74,8 @@ const QUESTIONS = [
   {
     id: "life",
     title: "What does your life look like now?",
-    type: "single",
+    help: "Pick all that apply.",
+    type: "multi",
     options: [
       { value: "healthcare", label: "Healthcare worker" },
       { value: "executive", label: "Executive or business owner" },
@@ -333,7 +334,7 @@ function computeResult() {
   const add = (table) => Object.entries(table || {}).forEach(([k, v]) => (score[k] += v));
 
   (answers.want || []).forEach((w) => add(RULES.want[w]));
-  add(RULES.life[answers.life]);
+  (answers.life || []).forEach((l) => add(RULES.life[l]));
   add(RULES.timing[answers.timing]);
   add(RULES.support[answers.support]);
   add(RULES.travel[answers.travel]);
@@ -367,7 +368,7 @@ function computeResult() {
   if (healthStop || healthReview) flags.push("Complex health needs: sent to the health guidance path");
   if ((answers.want || []).includes("invest")) flags.push("Interested in investing");
   if (answers.timing === "now" && answers.support === "oneToOne") flags.push("Ready now for 1:1");
-  if (answers.life === "family" && (answers.want || []).includes("community")) flags.push("Family looking to relocate");
+  if ((answers.life || []).includes("family") && (answers.want || []).includes("community")) flags.push("Family looking to relocate");
 
   return { phase, matches, flags, healthStop, healthReview };
 }
@@ -432,7 +433,7 @@ function summaryText(result) {
     "Health now: " + part("healthNow") + " | Medications: " + part("meds") + " | Chronic condition: " + part("chronic") + " | Acutely ill: " + part("acute"),
     "Urgent support: " + labelOf(q("urgent"), answers.urgent),
     "Looking for: " + (answers.want || []).map((v) => labelOf(q("want"), v)).join(", "),
-    "Life: " + labelOf(q("life"), answers.life),
+    "Life: " + (answers.life || []).map((v) => labelOf(q("life"), v)).join(", "),
     "Timing: " + labelOf(q("timing"), answers.timing),
     "Support: " + labelOf(q("support"), answers.support),
     "Travel: " + labelOf(q("travel"), answers.travel)
