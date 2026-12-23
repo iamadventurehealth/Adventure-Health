@@ -58,9 +58,8 @@ const QUESTIONS = [
   {
     id: "want",
     title: "What are you looking for most?",
-    help: "Pick up to two.",
+    help: "Pick all that apply.",
     type: "multi",
-    max: 2,
     options: [
       { value: "rest", label: "Rest and recovery" },
       { value: "direction", label: "Direction and purpose" },
@@ -250,7 +249,7 @@ function renderStep() {
         onclick: () => {
           let c = (answers[q.id] || []).slice();
           if (c.includes(o.value)) c = c.filter((v) => v !== o.value);
-          else { c.push(o.value); if (c.length > q.max) c.shift(); }
+          else { c.push(o.value); if (q.max && c.length > q.max) c.shift(); }
           answers[q.id] = c;
           renderStep();
         }
@@ -352,9 +351,14 @@ function computeResult() {
   // Complex health needs: the nurse-led path always comes first
   const complex = healthStop || healthReview;
   // What someone asked for directly always makes the list, if it is safe and open to them
-  const asked = (answers.want || []).map((w) => RULES.primary[w]).filter((k) => keys.includes(k));
+  // (highest score first, so picking many keeps the best fits at the top)
+  const asked = (answers.want || []).map((w) => RULES.primary[w])
+    .filter((k, i, all) => keys.includes(k) && all.indexOf(k) === i)
+    .sort((a, b) => score[b] - score[a]);
   const first = (complex ? ["care"] : []).concat(asked);
-  const matches = first.concat(keys.filter((k) => !first.includes(k) && !(complex && k === "call"))).slice(0, 3);
+  // Show 3 matches, or up to 5 when someone picked several things
+  const howMany = Math.min(5, Math.max(3, first.length));
+  const matches = first.concat(keys.filter((k) => !first.includes(k) && !(complex && k === "call"))).slice(0, howMany);
 
   const flags = [];
   if (answers.urgent === "yes") flags.push("Asked for urgent support");
