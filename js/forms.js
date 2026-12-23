@@ -45,6 +45,13 @@
         var trap = form.querySelector('[name="website"]');
         if (trap && trap.value) return;
         if (!form.reportValidity()) return;
+        var tel = form.querySelector('input[type="tel"][required]');
+        if (tel && (tel.value.match(/\d/g) || []).length < 7) {
+          tel.setCustomValidity("Please add a phone or WhatsApp number, with your country code.");
+          tel.reportValidity();
+          tel.addEventListener("input", function () { tel.setCustomValidity(""); }, { once: true });
+          return;
+        }
 
         var cfg = window.AH_CONFIG || {};
         var got = collect(form);
@@ -54,13 +61,8 @@
 
         if (cfg.formEndpoint) {
           status.textContent = "Sending\u2026";
-          var payload = Object.assign({ _subject: subject, summary: got.text }, got.data);
-          fetch(cfg.formEndpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-          }).then(function (r) {
-            if (!r.ok) throw new Error("send failed");
+          var payload = Object.assign({ _subject: subject, form: form.getAttribute("data-ah-form"), summary: got.text }, got.data, window.AH_source ? window.AH_source() : {});
+          window.AH_post(payload).then(function () {
             var ok = form.getAttribute("data-success") && document.getElementById(form.getAttribute("data-success"));
             if (ok) { form.style.display = "none"; ok.style.display = "block"; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
             else status.textContent = "Thank you. It's on its way to Ian and the team.";

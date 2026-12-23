@@ -28,6 +28,44 @@ window.AH_CONFIG = {
   }
 };
 
+/* Where the visitor came from: ad or post tags (utm_*), the page that sent them,
+   and the page they landed on. Kept for the visit so it travels with every form. */
+(function () {
+  var KEY = "ah_source";
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+  var params = new URLSearchParams(window.location.search);
+  var tags = {};
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ref"].forEach(function (k) {
+    if (params.get(k)) tags[k] = params.get(k);
+  });
+  if (!saved || Object.keys(tags).length) {
+    saved = Object.assign({
+      landing_page: window.location.pathname,
+      referrer: document.referrer && document.referrer.indexOf(window.location.host) === -1 ? document.referrer : ""
+    }, tags);
+    try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  window.AH_source = function () {
+    return Object.assign({ page: window.location.pathname, submitted_at: new Date().toISOString() }, saved || {});
+  };
+
+  /* Send a submission to the form address, trying twice before giving up. */
+  window.AH_post = function (payload) {
+    var url = (window.AH_CONFIG || {}).formEndpoint;
+    function once() {
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { if (!r.ok) throw new Error("send failed"); return r; });
+    }
+    return once().catch(function () {
+      return new Promise(function (res) { setTimeout(res, 2000); }).then(once);
+    });
+  };
+})();
+
 /* Turns any link marked data-ah="talk" into the booking page or an email to Ian,
    and data-ah-link="key" into the matching partner link above. */
 (function () {

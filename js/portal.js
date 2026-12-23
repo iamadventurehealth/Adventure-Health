@@ -378,7 +378,7 @@ function renderContact(box) {
   const form = el("form", { class: "portal-form", novalidate: "novalidate" });
   form.appendChild(field("Your first name", "text", "name", "given-name"));
   form.appendChild(field("Email", "email", "email", "email"));
-  form.appendChild(field("WhatsApp (optional)", "tel", "whatsapp", "tel"));
+  form.appendChild(field("Phone or WhatsApp, with country code", "tel", "phone", "tel"));
   const consent = el("label", { class: "portal-consent" },
     el("input", { type: "checkbox", name: "consent" }),
     el("span", { text: "Ian and the team can contact me about my results, and see my health answers to keep my next step safe." })
@@ -392,17 +392,19 @@ function renderContact(box) {
   row.appendChild(el("button", { type: "button", class: "portal-back", onclick: back }, "Back"));
   row.appendChild(el("button", { type: "submit", class: "btn btn-primary" }, "See my results"));
   form.appendChild(row);
-  form.appendChild(el("button", { type: "button", class: "portal-skip", onclick: () => showResults(false) }, "Skip and just show my results"));
+  form.appendChild(el("p", { class: "portal-small", text: "Your details go to Ian and the team so they can follow up with you." }));
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (form.website.value) return;
     const email = form.email.value.trim();
+    const phone = form.phone.value.trim();
     if (!form.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please add your first name and a valid email."; return; }
+    if ((phone.match(/\d/g) || []).length < 7) { err.textContent = "Please add a phone or WhatsApp number, with your country code."; return; }
     if (!form.consent.checked) { err.textContent = "Please tick the box so Ian and the team can reach you."; return; }
     answers.name = form.name.value.trim();
     answers.email = email;
-    answers.whatsapp = form.whatsapp.value.trim();
+    answers.phone = phone;
     showResults(true);
   });
   box.appendChild(form);
@@ -423,7 +425,7 @@ function summaryText(result) {
   const lines = [
     "Name: " + (answers.name || "-"),
     "Email: " + (answers.email || "-"),
-    "WhatsApp: " + (answers.whatsapp || "-"),
+    "Phone or WhatsApp: " + (answers.phone || "-"),
     "",
     "Starting point: " + PHASES[result.phase].name,
     "Matches: " + result.matches.map((k) => DESTINATIONS[k].title).join(", "),
@@ -447,12 +449,7 @@ function send(result, statusEl) {
   const subject = "Next step evaluation: " + (answers.name || "visitor") + (result.flags.length ? " (needs Ian)" : "");
   if (cfg.formEndpoint) {
     statusEl.textContent = "Sending your results to Ian\u2026";
-    fetch(cfg.formEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: subject, email: answers.email, name: answers.name, summary: text, flags: result.flags.join("; ") })
-    }).then((r) => {
-      if (!r.ok) throw new Error("send failed");
+    window.AH_post(payloadFor(result, subject, text)).then(() => {
       statusEl.textContent = "Your results are with Ian and the team. They will follow up where it makes sense, as soon as they can.";
     }).catch(() => {
       statusEl.textContent = "";
@@ -465,6 +462,34 @@ function send(result, statusEl) {
     statusEl.appendChild(el("a", { class: "btn btn-outline", href: mailto(cfg, subject, text), text: "Send my results to Ian" }));
     statusEl.appendChild(el("span", { class: "portal-small", text: " This opens your email app with everything filled in. Just press send." }));
   }
+}
+
+/* Everything Ventari's system needs to store one evaluation, as flat fields */
+function payloadFor(result, subject, text) {
+  const q = (id) => QUESTIONS.find((x) => x.id === id);
+  const hp = q("health").parts;
+  const part = (id) => labelOf(hp.find((x) => x.id === id), answers[id]);
+  const many = (id) => (answers[id] || []).map((v) => labelOf(q(id), v)).join(", ");
+  return Object.assign({
+    _subject: subject,
+    form: "Next step evaluation",
+    name: answers.name, email: answers.email, phone: answers.phone,
+    phase: PHASES[result.phase].name,
+    matches: result.matches.map((k) => DESTINATIONS[k].title).join(", "),
+    first_action: DESTINATIONS[result.matches[0]].action,
+    needs_ian: result.flags.length ? "yes" : "no",
+    flags: result.flags.join("; "),
+    tank: labelOf(q("tank"), answers.tank),
+    health_now: part("healthNow"), medications: part("meds"), chronic_condition: part("chronic"), acutely_ill: part("acute"),
+    urgent_support: labelOf(q("urgent"), answers.urgent),
+    looking_for: many("want"),
+    life: many("life"),
+    timing: labelOf(q("timing"), answers.timing),
+    support: labelOf(q("support"), answers.support),
+    travel: labelOf(q("travel"), answers.travel),
+    consent: "yes",
+    summary: text
+  }, window.AH_source ? window.AH_source() : {});
 }
 
 function mailto(cfg, subject, body) {
@@ -523,11 +548,7 @@ function showResults(withContact) {
   );
   const status = el("p", { class: "portal-status", role: "status" });
   nextBox.appendChild(status);
-  if (withContact) send(result, status);
-  else {
-    status.appendChild(el("span", { text: "Want Ian to see this? " }));
-    status.appendChild(el("a", { href: mailto(window.AH_CONFIG || {}, "Next step evaluation", summaryText(result)), text: "Send it to him" }));
-  }
+  send(result, status);
   nextBox.appendChild(el("p", { text: "Not sure about any of this? " }, el("a", { href: window.AH_talkHref("Talking through my next step"), text: "Talk with Ian" })));
   nextBox.appendChild(el("p", { class: "portal-small", text: "Ian replies as soon as he can, but reply times aren't guaranteed. In a crisis or emergency, call your local emergency number." }));
   box.appendChild(nextBox);
