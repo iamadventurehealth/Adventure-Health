@@ -264,3 +264,8 @@
 }
 .about-photos .about-inset img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
 @media (max-width: 768px) { .about-photos .about-inset { right: 4%; bottom: -6%; width: 34%; } }
+
+/* Wide photo shown whole, with a caption under it */
+.ah-wide-photo { margin: 2.5rem 0 0; }
+.ah-wide-photo img { width: 100%; height: auto; display: block; border-radius: var(--r-md); }
+.ah-wide-photo figcaption { margin-top: var(--s-3); font-size: 0.82rem; color: rgba(242,237,227,0.5); }
