@@ -213,3 +213,54 @@
 @media (max-width: 900px) { .ah-phases.ah-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .ah-phases.ah-steps { grid-template-columns: 1fr; } }
 .ah-form label.portal-consent { display: flex; color: var(--mist); font-size: 0.85rem; margin: 0; }
+
+/* ---------- Photos ---------- */
+/* Inner-page hero with a real photo: text side darkened so it stays readable */
+.page-hero.has-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 70% center; z-index: 0;
+}
+.page-hero.has-photo::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(6,14,7,0.92) 0%, rgba(6,14,7,0.72) 42%, rgba(6,14,7,0.12) 100%);
+}
+@media (max-width: 700px) {
+  .page-hero.has-photo::before { background: linear-gradient(180deg, rgba(6,14,7,0.35) 0%, rgba(6,14,7,0.85) 70%); }
+}
+
+/* Full-width photo band with a caption */
+.ah-photo-band { position: relative; height: clamp(380px, 72vh, 760px); overflow: hidden; margin: 0; background: var(--dark); }
+.ah-photo-band img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 28%; display: block; }
+.ah-photo-band figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: var(--s-16) 0 var(--s-8);
+  background: linear-gradient(to top, rgba(6,14,7,0.85), transparent);
+}
+.ah-photo-band figcaption p { color: var(--cream); font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 2.6vw, 1.9rem); max-width: 30ch; margin-bottom: var(--s-3); }
+.ah-photo-band figcaption a { color: var(--sand); font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* Text beside a photo */
+.ah-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s-16); align-items: center; }
+.ah-split-photo { border-radius: var(--r-md); overflow: hidden; aspect-ratio: 2 / 3; max-height: 640px; justify-self: end; width: 100%; max-width: 440px; }
+.ah-split-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .ah-split { grid-template-columns: 1fr; gap: var(--s-8); }
+  .ah-split-photo { justify-self: start; max-width: 100%; aspect-ratio: 4 / 5; }
+}
+
+/* Photo at the top of a card */
+.ah-card-img { margin: calc(-1 * var(--s-6)) calc(-1 * var(--s-6)) var(--s-2); aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r-md) var(--r-md) 0 0; }
+.ah-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Two photos side by side */
+.ah-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.ah-gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-md); display: block; }
+@media (max-width: 700px) { .ah-gallery { grid-template-columns: 1fr; } }
+
+/* About Ian: main photo with a small inset */
+.about-photos { position: relative; }
+.about-photos .about-inset {
+  position: absolute; right: -5%; bottom: -5%; width: 40%; aspect-ratio: 3 / 4;
+  border: 4px solid var(--cream); border-radius: var(--r-sm); overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+.about-photos .about-inset img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+@media (max-width: 768px) { .about-photos .about-inset { right: 4%; bottom: -6%; width: 34%; } }
