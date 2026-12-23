@@ -132,6 +132,7 @@ const DESTINATIONS = {
   b2a:          { title: "Burnout to Adventure", blurb: "Ian's free, self-paced course inside Holistic University. Phase 1 is rest and recovery, at your own pace.", action: "Join Holistic University free and start Phase 1", href: L.holisticUniversityJoin },
   hu:           { title: "Holistic University", blurb: "Free courses and live sessions in bodywork, Chinese medicine, food as medicine and more, with a community of practitioners.", action: "Join Holistic University free", href: L.holisticUniversityJoin },
   practitioners:{ title: "Practitioners and health centers", blurb: "Practitioners and healing centers in the Holistic University network.", action: "Explore Holistic University", href: L.holisticUniversity },
+  care:         { title: "Health guidance with Ian", blurb: "For complex or ongoing health needs. Ian, a registered nurse, talks through your whole situation, works alongside your own doctors, and finds the practitioners and places that fit you.", action: "Start with a health conversation", href: "care.html" },
   call:         { title: "A conversation with Ian", blurb: "A short call to talk through where you are and what will serve you next.", action: "Book a call with Ian", href: "talk", subject: "Discovery call with Ian" },
   oneToOne:     { title: "1:1 with Ian", blurb: "Personal guidance for people ready to act: recovery, direction, and building a life with more adventure in it.", action: "See how 1:1 works", href: "work-with-me.html" },
   group:        { title: "Group coaching", blurb: "Learn and practise alongside others, with Ian, Key or other practitioners in the network.", action: "See group options", href: "group-cohort.html" },
@@ -345,18 +346,22 @@ function computeResult() {
   if (answers.travel === "no") keys = keys.filter((k) => !DESTINATIONS[k].inPerson);
   if (healthStop) {
     keys = keys.filter((k) => !DESTINATIONS[k].inPerson && !DESTINATIONS[k].physical);
-    if (!keys.includes("call")) keys.push("call");
   }
+  keys = keys.filter((k) => k !== "care");
   keys.sort((a, b) => score[b] - score[a]);
   if (keys.length === 0) keys = ["b2a", "call"];
+  // Complex health needs: the nurse-led path always comes first
+  const complex = healthStop || healthReview;
   // What someone asked for directly always makes the list, if it is safe and open to them
   const asked = (answers.want || []).map((w) => RULES.primary[w]).filter((k) => keys.includes(k));
-  const matches = asked.concat(keys.filter((k) => !asked.includes(k))).slice(0, 3);
+  const first = (complex ? ["care"] : []).concat(asked);
+  const matches = first.concat(keys.filter((k) => !first.includes(k) && !(complex && k === "call"))).slice(0, 3);
 
   const flags = [];
   if (answers.urgent === "yes") flags.push("Asked for urgent support");
   if (healthStop) flags.push("Unwell or acutely ill: doctor first, gentle paths only");
   if (healthReview) flags.push("Health review before any in-person or physical placement");
+  if (healthStop || healthReview) flags.push("Complex health needs: sent to the health guidance path");
   if ((answers.want || []).includes("invest")) flags.push("Interested in investing");
   if (answers.timing === "now" && answers.support === "oneToOne") flags.push("Ready now for 1:1");
   if (answers.life === "family" && (answers.want || []).includes("community")) flags.push("Family looking to relocate");
@@ -476,7 +481,7 @@ function showResults(withContact) {
   if (result.healthStop) {
     box.appendChild(el("div", { class: "portal-note portal-note-strong" },
       el("strong", { text: "Your health comes first. " }),
-      el("span", { text: "Because you are unwell or recovering right now, please check in with your own doctor before anything physical. Until then, these are gentle steps you can take from home." })
+      el("span", { text: "Because you are unwell or recovering right now, please check in with your own doctor before anything physical. Ian, a registered nurse, can help you think it through privately. Until then, these are gentle steps you can take from home." })
     ));
   }
 

@@ -201,3 +201,15 @@
 
 /* Long button labels wrap on small screens instead of running off the page */
 .portal-card .btn, .ah-actions .btn, .hero-actions .btn { white-space: normal; max-width: 100%; text-align: center; justify-content: center; }
+
+/* Complex health needs page */
+.ah-phases.ah-steps { grid-template-columns: repeat(4, 1fr); }
+.ah-checks { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
+.ah-checks legend { color: var(--mist); font-size: 0.82rem; margin-bottom: var(--s-3); }
+.ah-checks label { display: flex; gap: var(--s-3); align-items: center; color: var(--cream); font-size: 0.95rem; margin: 0; }
+.ah-checks input { width: 18px; height: 18px; accent-color: var(--terracotta); }
+.ah-more { margin-top: var(--s-6); color: var(--mist); }
+.ah-more a { color: var(--sand); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .ah-phases.ah-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ah-phases.ah-steps { grid-template-columns: 1fr; } }
+.ah-form label.portal-consent { display: flex; color: var(--mist); font-size: 0.85rem; margin: 0; }
