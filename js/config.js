@@ -94,33 +94,71 @@ window.AH_CONFIG = {
     return lines.join("\n");
   };
 
-  /* Send a submission to the form address, trying twice before giving up.
-     Resolves only when the service confirms it was delivered. */
+  /* Send a submission in the background.
+     - Saved on the visitor's device first, so nothing is lost if the page closes
+       or the connection drops; removed as soon as it is delivered.
+     - Each try gives up after 20 seconds; three tries (now, after 3s, after 10s).
+     - Anything left over is sent again the next time any page on the site opens.
+     Resolves when delivered; rejects only when every try failed. */
+  var OUTBOX = "ah_outbox";
+  function readBox() { try { return JSON.parse(localStorage.getItem(OUTBOX) || "[]"); } catch (e) { return []; } }
+  function writeBox(items) { try { localStorage.setItem(OUTBOX, JSON.stringify(items)); } catch (e) {} }
+  function dropFromBox(id) { writeBox(readBox().filter(function (x) { return x.id !== id; })); }
+
+  function deliver(body) {
+    var cfg = window.AH_CONFIG || {};
+    var url = cfg.formEndpoint;
+    var google = /script\.google\.com/.test(url || "");   // Ian's Google account: plain text, no preflight
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    return fetch(url, {
+      method: "POST",
+      keepalive: JSON.stringify(body).length < 60000,
+      signal: ctrl ? ctrl.signal : undefined,
+      headers: google ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("send failed");
+      return r.json().catch(function () { return {}; });
+    }).then(function (data) {
+      if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "not delivered");
+      return data;
+    }).finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  function withRetries(body) {
+    var waits = [3000, 10000];
+    function attempt(i) {
+      return deliver(body).catch(function (err) {
+        if (i >= waits.length) throw err;
+        return new Promise(function (res) { setTimeout(res, waits[i]); }).then(function () { return attempt(i + 1); });
+      });
+    }
+    return attempt(0);
+  }
+
   window.AH_post = function (payload) {
-    var url = (window.AH_CONFIG || {}).formEndpoint;
     var cfg = window.AH_CONFIG || {};
     var body = Object.assign({ _template: "table", _captcha: "false" }, payload);
     if (cfg.teamEmails && !body._cc) body._cc = cfg.teamEmails.replace(/\s+/g, "");
     if (!cfg.sendConfirmations) delete body._autoresponse;
-    // Google Apps Script (Ian's Google account) accepts plain text without a preflight check
-    var google = /script\.google\.com/.test(url || "");
-    function once() {
-      return fetch(url, {
-        method: "POST",
-        headers: google ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body)
-      }).then(function (r) {
-        if (!r.ok) throw new Error("send failed");
-        return r.json().catch(function () { return {}; });
-      }).then(function (data) {
-        if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "not delivered");
-        return data;
-      });
-    }
-    return once().catch(function () {
-      return new Promise(function (res) { setTimeout(res, 2000); }).then(once);
-    });
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    writeBox(readBox().concat([{ id: id, t: Date.now(), body: body }]));
+    return withRetries(body).then(function (data) { dropFromBox(id); return data; });
   };
+
+  // Send anything a visitor submitted on an earlier visit that never arrived (kept up to 7 days)
+  function flushOutbox() {
+    var now = Date.now();
+    var items = readBox().filter(function (x) { return now - x.t < 7 * 864e5; });
+    writeBox(items);
+    items.forEach(function (x) {
+      if (now - x.t < 60000) return;            // still being sent by the page that made it
+      withRetries(x.body).then(function () { dropFromBox(x.id); }).catch(function () {});
+    });
+  }
+  if (document.readyState === "complete") setTimeout(flushOutbox, 1500);
+  else window.addEventListener("load", function () { setTimeout(flushOutbox, 1500); });
 })();
 
 /* Turns data-ah-link="key" into the matching partner link above, and

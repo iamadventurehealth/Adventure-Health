@@ -110,11 +110,6 @@
     var name = form.getAttribute("data-ah-form");
     var who = got.data.name || got.data.email || "website visitor";
     var subject = name + ": " + who;
-    var status = statusEl(form);
-    var button = form.querySelector('[type="submit"]');
-    if (button) button.disabled = true;
-    status.textContent = "Sending\u2026";
-
     var plan = followUp(name, got.data);
     var payload = Object.assign({ _subject: subject, form: name, follow_up: plan.team }, got.data, window.AH_source ? window.AH_source() : {});
     if (got.data.email) {
@@ -122,33 +117,39 @@
       if (window.AH_confirmText) payload._autoresponse = window.AH_confirmText((got.data.name || "").split(" ")[0], plan.person);
     }
 
-    window.AH_post(payload).then(function () {
-      var okId = form.getAttribute("data-success");
-      var ok = okId && document.getElementById(okId);
-      if (ok) {
-        form.style.display = "none";
-        ok.style.display = "block";
-        if (!ok.querySelector(".ah-next-steps")) ok.appendChild(nextSteps("Your next step"));
-        ok.scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        var done = document.createElement("div");
-        done.className = "ah-form-done";
-        var p = document.createElement("p");
-        p.className = "ah-form-thanks";
-        p.textContent = form.getAttribute("data-thanks") || ("Thank you. It's on its way to Ian, and he'll reach out personally." + (got.data.email ? " A confirmation is on its way to " + got.data.email + " (check spam or promotions if you don't see it)." : ""));
-        done.appendChild(p);
-        done.appendChild(nextSteps("Your next step"));
-        form.replaceWith(done);
-      }
-    }).catch(function () {
-      if (button) button.disabled = false;
-      status.innerHTML = "";
-      status.appendChild(document.createTextNode("This couldn't be sent just now. "));
+    var okId = form.getAttribute("data-success");
+    var ok = okId && document.getElementById(okId);
+    var shown;
+    if (ok) {
+      form.style.display = "none";
+      ok.style.display = "block";
+      if (!ok.querySelector(".ah-next-steps")) ok.appendChild(nextSteps("Your next step"));
+      ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      shown = ok;
+    } else {
+      var done = document.createElement("div");
+      done.className = "ah-form-done";
+      var p = document.createElement("p");
+      p.className = "ah-form-thanks";
+      p.textContent = form.getAttribute("data-thanks") || ("Thank you. It's on its way to Ian, and he'll reach out personally." + (got.data.email ? " A confirmation is on its way to " + got.data.email + " (check spam or promotions if you don't see it)." : ""));
+      done.appendChild(p);
+      done.appendChild(nextSteps("Your next step"));
+      form.replaceWith(done);
+      shown = done;
+    }
+
+    // Sent quietly in the background; only a real failure is ever mentioned
+    window.AH_post(payload).catch(function () {
+      if (!document.body.contains(shown)) return;
+      var note = document.createElement("p");
+      note.className = "ah-form-status ah-send-trouble";
+      note.appendChild(document.createTextNode("Ian's inbox is slow to answer right now. We'll keep trying, or you can "));
       var a = document.createElement("a");
       a.href = mailtoLink(subject, got.text);
-      a.textContent = "Email it to Ian instead";
-      status.appendChild(a);
-      status.appendChild(document.createTextNode(" (" + cfg().contactEmail + ")."));
+      a.textContent = "email it to him directly";
+      note.appendChild(a);
+      note.appendChild(document.createTextNode("."));
+      shown.insertBefore(note, shown.querySelector(".ah-next-steps"));
     });
   }
 

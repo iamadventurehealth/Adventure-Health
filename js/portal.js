@@ -489,13 +489,11 @@ function send(result, statusEl) {
   const text = summaryText(result);
   const subject = (result.flags.length ? "Needs Ian: " : "New: ") + "next step evaluation from " + (answers.name || "a visitor");
   if (cfg.formEndpoint) {
-    statusEl.textContent = "Sending your results to Ian\u2026";
-    window.AH_post(payloadFor(result, subject, text)).then(() => {
-      statusEl.textContent = "Your plan is on its way to " + answers.email + ". If you don't see it in a few minutes, check your spam or promotions folder. Ian and the team have your details and will follow up where it helps.";
-    }).catch(() => {
-      statusEl.textContent = "";
-      statusEl.appendChild(el("span", { text: "Something went wrong sending your results. " }));
-      statusEl.appendChild(el("a", { href: mailto(cfg, subject, text), text: "Email them to Ian instead" }));
+    statusEl.textContent = "Your plan is on its way to " + answers.email + ". If you don't see it in a few minutes, check your spam or promotions folder. Ian and the team have your details and will follow up where it helps.";
+    window.AH_post(payloadFor(result, subject, text)).catch(() => {
+      statusEl.appendChild(el("span", { text: " Ian's inbox is slow to answer right now. We'll keep trying, or you can " }));
+      statusEl.appendChild(el("a", { href: mailto(cfg, subject, text), text: "email your results to him directly" }));
+      statusEl.appendChild(el("span", { text: "." }));
     });
   } else {
     statusEl.textContent = "";
