@@ -132,12 +132,33 @@
     </a>
 
     <ul class="navbar-nav" role="list">
-      <li><a href="recover.html">Recover</a></li>
-      <li><a href="learn.html">Learn &amp; Train</a></li>
-      <li><a href="work-with-me.html">Work with Ian</a></li>
-      <li><a href="retreats.html">Retreats</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Heal</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="recover.html">Rest &amp; Recover</a></li>
+          <li><a href="care.html">Complex Health Needs</a></li>
+          <li><a href="work-with-me.html">Work with Ian</a></li>
+          <li><a href="bodywork.html">Bodywork</a></li>
+        </ul>
+      </li>
+      <li><a href="learn.html">Learn</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Experience</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="retreats.html">Retreats</a></li>
+          <li><a href="retreats.html#expeditions">Expeditions</a></li>
+        </ul>
+      </li>
       <li><a href="live.html">Live &amp; Build</a></li>
-      <li><a href="writing.html">Writing</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">About</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="index.html#about">About Ian</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="writing.html">Writing &amp; Field Guides</a></li>
+          <li><a href="join.html">Join the Network</a></li>
+        </ul>
+      </li>
       <li><a href="start.html" class="navbar-cta">Find Your Next Step</a></li>
     </ul>
 
@@ -150,16 +171,23 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
-    <a href="start.html">Find Your Next Step</a>
-    <a href="recover.html">Recover</a>
+    <a href="start.html" class="mm-cta">Find Your Next Step</a>
+    <span class="mm-label">Heal</span>
+    <a href="recover.html">Rest &amp; Recover</a>
     <a href="care.html">Complex Health Needs</a>
-    <a href="learn.html">Learn &amp; Train</a>
     <a href="work-with-me.html">Work with Ian</a>
+    <a href="bodywork.html">Bodywork</a>
+    <span class="mm-label">Learn</span>
+    <a href="learn.html">Learn &amp; Train</a>
+    <span class="mm-label">Experience</span>
     <a href="retreats.html">Retreats &amp; Expeditions</a>
+    <span class="mm-label">Live &amp; Build</span>
     <a href="live.html">Live &amp; Build</a>
-    <a href="join.html">Join the Network</a>
-    <a href="writing.html">Writing</a>
+    <span class="mm-label">About</span>
     <a href="index.html#about">About Ian</a>
+    <a href="philosophy.html">Philosophy</a>
+    <a href="writing.html">Writing</a>
+    <a href="join.html">Join the Network</a>
   </div>
 
   <!-- ===================== HERO ===================== -->
@@ -184,9 +212,9 @@
 
       <div class="hero-actions">
         <a href="start.html" class="btn btn-primary">Find Your Next Step</a>
-        <a href="https://holistic.university/join" data-ah-link="holisticUniversityJoin" class="btn btn-outline" target="_blank" rel="noopener">Start Free at Holistic University</a>
       </div>
       <p class="ah-hint">About three minutes. Your answers go only to Ian and the team.</p>
+      <p class="ah-soft">Just want to start learning? <a href="https://holistic.university/join" data-ah-link="holisticUniversityJoin" target="_blank" rel="noopener">Start free at Holistic University</a></p>
     </div>
 
     <div class="hero-scroll" aria-hidden="true">
@@ -254,6 +282,27 @@
         </a>
       </div>
       <p class="ah-more">Living with a chronic illness, several medications, or recovering from surgery? <a href="care.html">Start with health guidance from Ian</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===================== WHO'S GUIDING YOU ===================== -->
+  <section class="ah-section alt" id="guide" aria-label="Who's guiding you">
+    <div class="container ah-split ah-split-rev">
+      <div class="ah-split-photo"><img src="img/ian-tree.jpg" srcset="img/ian-tree-sm.jpg 700w, img/ian-tree.jpg 1000w" sizes="(max-width: 900px) 100vw, 440px" alt="Ian hanging from the branch of a large tree in the forest" loading="lazy"></div>
+      <div>
+        <div class="ah-eyebrow">Who&rsquo;s guiding you</div>
+        <h2 class="ah-h2">Ian Kirk, RN.</h2>
+        <p class="ah-lead">Ten years as a Level I trauma, burns and pediatric nurse in Seattle hospitals, then a burnout of his own. Now training in bodywork, Chinese medicine and sound healing, and still a climber, mountain guide and community builder.</p>
+        <ul class="ah-list">
+          <li>Registered nurse (BSN), 10 years in Level I trauma care</li>
+          <li>Somatic bodywork and KeyRay Therapy</li>
+          <li>Has led groups in the Cascades, Squamish, the Bugaboos and Costa Rica</li>
+          <li>Currently at Lake Atitl&aacute;n, Guatemala, working with people and projects internationally</li>
+        </ul>
+        <div class="ah-actions">
+          <a href="#about" class="btn btn-outline">Read Ian&rsquo;s Story</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -363,10 +412,7 @@
 
         <div class="about-photos">
           <div class="about-image">
-            <img src="img/ian-tree.jpg" srcset="img/ian-tree-sm.jpg 700w, img/ian-tree.jpg 1000w" sizes="(max-width: 768px) 100vw, 45vw" alt="Ian hanging from the branch of a large tree in the forest" style="width:100%; height:100%; object-fit:cover; object-position: center 30%;">
-          </div>
-          <div class="about-inset">
-            <img src="img/ian-profile.jpg" alt="Portrait of Ian">
+            <img src="img/ian-profile.jpg" alt="Portrait of Ian" style="width:100%; height:100%; object-fit:cover; object-position: center 15%;">
           </div>
         </div>
 
@@ -404,7 +450,7 @@
             </div>
             <div class="credential-item">
               <span class="credential-marker"></span>
-              <span><strong>Based in San Marcos La Laguna, Guatemala</strong> — seasonally, with global reach</span>
+              <span><strong>Currently at Lake Atitl&aacute;n, Guatemala</strong> — working with people and projects internationally</span>
             </div>
             <div class="credential-item">
               <span class="credential-marker"></span>
@@ -440,12 +486,40 @@
 
   <!-- ===================== REVIEWS ===================== -->
   <section class="ah-section alt" id="reviews" aria-label="Reviews">
-    <div class="container-sm" style="text-align: center;">
+    <div class="container">
       <div class="ah-eyebrow">Reviews</div>
-      <h2 class="ah-h2">Kind words are on their way.</h2>
-      <p class="ah-lead" style="margin: 0 auto;">We are gathering reviews from clients and collaborators on Google. Worked with Ian, joined a retreat or built something together? Your words help the next person find their way here.</p>
-      <div class="ah-actions" style="justify-content: center;">
-        <a href="https://g.page/r/CXvfV_fb3k76EBM/review" data-ah-link="googleReview" class="btn btn-outline" target="_blank" rel="noopener">Leave a Google Review</a>
+      <h2 class="ah-h2">5.0 on Google, from every review.</h2>
+      <p class="ah-lead">What clients say about working with Ian, in their own words.</p>
+      <div class="ah-reviews">
+        <figure class="ah-review">
+          <div class="ah-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;After working with Ian closely for several weeks I made a significant shift towards my dream life&hellip; He was there for me as a friend, and a coach and a guiding light.&rdquo;</blockquote>
+          <figcaption>Stephen B. &middot; Google review</figcaption>
+        </figure>
+        <figure class="ah-review">
+          <div class="ah-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Ian is not going to provide you a generic health program, he will engage, explain himself, and genuinely help you&hellip; his nursing background has given him additional knowledge on the human anatomy.&rdquo;</blockquote>
+          <figcaption>Reuben C. &middot; Google review</figcaption>
+        </figure>
+        <figure class="ah-review">
+          <div class="ah-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Their training and health coaching is helping me build real endurance and confidence for my goals&hellip; it is so complete, spiritual, emotional, physical and mental.&rdquo;</blockquote>
+          <figcaption>Walt R. &middot; Google review</figcaption>
+        </figure>
+        <figure class="ah-review">
+          <div class="ah-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;Since being coached by Ian, I have&hellip; been living a happier and healthier life&hellip; I loved how open I could be with Ian without any judgement.&rdquo;</blockquote>
+          <figcaption>Joe K. &middot; Google review</figcaption>
+        </figure>
+        <figure class="ah-review">
+          <div class="ah-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>&ldquo;It was fun learning snowboarding. Coach Ian did an excellent job.&rdquo;</blockquote>
+          <figcaption>Virak B. &middot; Google review</figcaption>
+        </figure>
+      </div>
+      <div class="ah-actions">
+        <a href="https://maps.google.com/?cid=18036598593994350459" data-ah-link="googleReviews" class="btn btn-outline" target="_blank" rel="noopener">Read All Reviews on Google</a>
+        <a href="https://g.page/r/CXvfV_fb3k76EBM/review" data-ah-link="googleReview" class="btn-ghost" target="_blank" rel="noopener">Worked with Ian? Leave a review</a>
       </div>
     </div>
   </section>
@@ -477,9 +551,9 @@
           </p>
 
           <p class="location-body reveal-left" style="transition-delay: 0.2s;">
-            Ian is based here, at Maestro Valley, where Adventure Health retreats are held.
-            In-person bodywork is available when he is at the lake. Courses, coaching and calls
-            work from anywhere.
+            Ian is currently based here, and Adventure Health retreats are held at Maestro Valley.
+            He moves internationally and works with people and projects in many places. Bodywork
+            happens in person wherever he is; courses, coaching and calls work from anywhere.
           </p>
 
           <div style="display: flex; gap: var(--s-4); flex-wrap: wrap;" class="reveal-left">
@@ -522,6 +596,13 @@
   <!-- ===================== FOOTER ===================== -->
   <footer class="footer" aria-label="Site footer">
     <div class="container">
+      <div class="ah-stay">
+        <p class="ah-stay-text">Stay connected while you find your next step.</p>
+        <div class="ah-stay-actions">
+          <a href="https://instagram.com/iamadventurehealth" data-ah-link="instagram" class="btn btn-primary" target="_blank" rel="noopener">Follow @iamadventurehealth</a>
+          <a href="https://holistic.university/join" data-ah-link="holisticUniversityJoin" class="btn btn-outline" target="_blank" rel="noopener">Join Holistic University Free</a>
+        </div>
+      </div>
       <div class="footer-grid ah-footer-grid">
 
         <div class="footer-brand">
@@ -573,9 +654,9 @@
             Ian replies as soon as he can, but reply times aren&rsquo;t guaranteed. In a crisis or emergency, call your local emergency number.
           </p>
           <div style="margin-top: var(--s-8);">
-            <div class="footer-col-title">Base</div>
+            <div class="footer-col-title">Where</div>
             <p style="font-size: 0.82rem; color: rgba(242,237,227,0.4); line-height: 1.6;">
-              Maestro Valley<br>Lake Atitl&aacute;n, Guatemala
+              Currently at Lake Atitl&aacute;n, Guatemala<br>Working with people and projects internationally
             </p>
           </div>
         </div>
@@ -584,7 +665,7 @@
 
       <div class="footer-bottom">
         <span class="footer-copyright">&copy; 2026 Adventure Health. All rights reserved.</span>
-        <span class="footer-location">Lake Atitl&aacute;n, Guatemala</span>
+        <span class="footer-location">Lake Atitl&aacute;n, Guatemala &middot; Worldwide</span>
       </div>
     </div>
   </footer>

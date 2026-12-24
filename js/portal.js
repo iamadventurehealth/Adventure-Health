@@ -14,6 +14,22 @@
 /* ---------- 1. QUESTIONS (shown in this order) ---------- */
 const QUESTIONS = [
   {
+    id: "want",
+    title: "What are you looking for most?",
+    help: "Pick all that apply.",
+    type: "multi",
+    options: [
+      { value: "rest", label: "Rest and recovery" },
+      { value: "direction", label: "Direction and purpose" },
+      { value: "adventure", label: "Adventure" },
+      { value: "community", label: "Community and land" },
+      { value: "learn", label: "Learning a practice" },
+      { value: "someone", label: "Working with someone" },
+      { value: "involved", label: "Getting involved or building" },
+      { value: "invest", label: "Investing" }
+    ]
+  },
+  {
     id: "tank",
     title: "How full is your tank right now?",
     type: "single",
@@ -25,6 +41,7 @@ const QUESTIONS = [
   },
   {
     id: "health",
+    count: 4,
     title: "How is your current health?",
     help: "This keeps your next step safe. Your answers are only seen by Ian and the people who need them.",
     type: "group",
@@ -53,22 +70,6 @@ const QUESTIONS = [
     options: [
       { value: "no", label: "No" },
       { value: "yes", label: "Yes" }
-    ]
-  },
-  {
-    id: "want",
-    title: "What are you looking for most?",
-    help: "Pick all that apply.",
-    type: "multi",
-    options: [
-      { value: "rest", label: "Rest and recovery" },
-      { value: "direction", label: "Direction and purpose" },
-      { value: "adventure", label: "Adventure" },
-      { value: "community", label: "Community and land" },
-      { value: "learn", label: "Learning a practice" },
-      { value: "someone", label: "Working with someone" },
-      { value: "involved", label: "Getting involved or building" },
-      { value: "invest", label: "Investing" }
     ]
   },
   {
@@ -117,8 +118,9 @@ const QUESTIONS = [
   },
   {
     id: "contact",
-    title: "Where should we send your results?",
-    help: "Ian and the team see every result, so the right person can help when you need one.",
+    count: 0,
+    title: "Your plan is ready. Where should we send it?",
+    help: "We'll send your plan to you, and Ian and the team can follow up personally when it helps.",
     type: "contact"
   }
 ];
@@ -222,8 +224,13 @@ function renderStep() {
   const q = QUESTIONS[stepIndex];
   const box = $("#portal-step");
   box.innerHTML = "";
-  $("#portal-progress-bar").style.width = Math.round((stepIndex / QUESTIONS.length) * 100) + "%";
-  $("#portal-count").textContent = "Question " + (stepIndex + 1) + " of " + QUESTIONS.length;
+  const sizeOf = (x) => (x.count === undefined ? 1 : x.count);
+  const total = QUESTIONS.reduce((n, x) => n + sizeOf(x), 0);
+  const before = QUESTIONS.slice(0, stepIndex).reduce((n, x) => n + sizeOf(x), 0);
+  $("#portal-progress-bar").style.width = Math.round((before / total) * 100) + "%";
+  $("#portal-count").textContent = sizeOf(q) === 0 ? "Last step" :
+    sizeOf(q) > 1 ? "Questions " + (before + 1) + "\u2013" + (before + sizeOf(q)) + " of " + total :
+    "Question " + (before + 1) + " of " + total;
 
   box.appendChild(el("h2", { class: "portal-q", text: q.title, tabindex: "-1" }));
   if (q.help) box.appendChild(el("p", { class: "portal-help", text: q.help }));
@@ -472,6 +479,7 @@ function payloadFor(result, subject, text) {
   const many = (id) => (answers[id] || []).map((v) => labelOf(q(id), v)).join(", ");
   return Object.assign({
     _subject: subject,
+    _replyto: answers.email,
     form: "Next step evaluation",
     name: answers.name, email: answers.email, phone: answers.phone,
     phase: PHASES[result.phase].name,
@@ -524,7 +532,7 @@ function showResults(withContact) {
   const first = DESTINATIONS[result.matches[0]];
   box.appendChild(el("div", { class: "portal-today" },
     el("p", { class: "portal-eyebrow", text: "One action today" }),
-    el("a", { class: "btn btn-primary", href: hrefOf(first), target: isExternal(first) ? "_blank" : null, rel: isExternal(first) ? "noopener" : null, text: first.action })
+    el("a", { class: "btn btn-primary", href: hrefOf(first), target: isExternal(first) ? "_blank" : null, rel: isExternal(first) ? "noopener" : null, "data-ah": first.href === "talk" ? "talk" : null, "data-subject": first.subject || null, text: first.action })
   ));
 
   box.appendChild(el("p", { class: "portal-eyebrow", text: "What will serve you best" }));
@@ -538,7 +546,7 @@ function showResults(withContact) {
     if (result.healthReview && (d.inPerson || d.physical)) {
       card.appendChild(el("p", { class: "portal-small", text: "Ian will check this is a safe fit for your health before you go." }));
     }
-    card.appendChild(el("a", { class: "btn-ghost", href: hrefOf(d), target: isExternal(d) ? "_blank" : null, rel: isExternal(d) ? "noopener" : null, text: d.action }));
+    card.appendChild(el("a", { class: "btn-ghost", href: hrefOf(d), target: isExternal(d) ? "_blank" : null, rel: isExternal(d) ? "noopener" : null, "data-ah": d.href === "talk" ? "talk" : null, "data-subject": d.subject || null, text: d.action }));
     list.appendChild(card);
   });
   box.appendChild(list);
@@ -549,11 +557,11 @@ function showResults(withContact) {
   const status = el("p", { class: "portal-status", role: "status" });
   nextBox.appendChild(status);
   send(result, status);
-  nextBox.appendChild(el("p", { text: "Not sure about any of this? " }, el("a", { href: window.AH_talkHref("Talking through my next step"), text: "Talk with Ian" })));
-  nextBox.appendChild(el("p", { text: "Follow along on Instagram: " }, el("a", { href: L.instagram, target: "_blank", rel: "noopener", text: "@iamadventurehealth" })));
+  nextBox.appendChild(el("p", { text: "Not sure about any of this? " }, el("a", { href: window.AH_talkHref(), "data-ah": "talk", "data-subject": "Talking through my next step", text: "Talk with Ian" })));
   nextBox.appendChild(el("p", { class: "portal-small", text: "Ian replies as soon as he can, but reply times aren't guaranteed. In a crisis or emergency, call your local emergency number." }));
   box.appendChild(nextBox);
 
+  if (window.AH_nextSteps) box.appendChild(window.AH_nextSteps("Two things you can do right now"));
   box.appendChild(el("p", { class: "portal-small", text: "This is a guide to next steps, not a medical or psychological assessment." }));
   box.appendChild(el("button", { type: "button", class: "portal-skip", onclick: restart }, "Start again"));
   box.querySelector(".portal-q").focus();

@@ -99,6 +99,14 @@
       color: rgba(8, 14, 10, 0.5);
     }
 
+    /* Quick health check */
+    .apply-health-help { font-size: 0.85rem; color: rgba(8, 14, 10, 0.6); margin: 0 0 var(--s-4); }
+    .apply-health-row { border: 0; padding: 0; margin: 0 0 var(--s-4); }
+    .apply-health-row legend { font-size: 0.92rem; color: var(--dark); margin-bottom: var(--s-2); }
+    .apply-health-row label { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 var(--s-4) var(--s-2) 0; font-size: 0.9rem; color: rgba(8, 14, 10, 0.8); cursor: pointer; }
+    .apply-health-note { font-size: 0.88rem; color: var(--dark); background: rgba(201, 173, 140, 0.2); border-left: 3px solid var(--sand); padding: var(--s-3) var(--s-4); border-radius: 4px; }
+    .apply-health-note a { text-decoration: underline; }
+
     /* Form fields */
     .form-main {}
 
@@ -200,12 +208,33 @@
     </a>
 
     <ul class="navbar-nav" role="list">
-      <li><a href="recover.html">Recover</a></li>
-      <li><a href="learn.html">Learn &amp; Train</a></li>
-      <li><a href="work-with-me.html">Work with Ian</a></li>
-      <li><a href="retreats.html">Retreats</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Heal</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="recover.html">Rest &amp; Recover</a></li>
+          <li><a href="care.html">Complex Health Needs</a></li>
+          <li><a href="work-with-me.html">Work with Ian</a></li>
+          <li><a href="bodywork.html">Bodywork</a></li>
+        </ul>
+      </li>
+      <li><a href="learn.html">Learn</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Experience</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="retreats.html">Retreats</a></li>
+          <li><a href="retreats.html#expeditions">Expeditions</a></li>
+        </ul>
+      </li>
       <li><a href="live.html">Live &amp; Build</a></li>
-      <li><a href="writing.html">Writing</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">About</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="index.html#about">About Ian</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="writing.html">Writing &amp; Field Guides</a></li>
+          <li><a href="join.html">Join the Network</a></li>
+        </ul>
+      </li>
       <li><a href="start.html" class="navbar-cta">Find Your Next Step</a></li>
     </ul>
 
@@ -218,16 +247,23 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
-    <a href="start.html">Find Your Next Step</a>
-    <a href="recover.html">Recover</a>
+    <a href="start.html" class="mm-cta">Find Your Next Step</a>
+    <span class="mm-label">Heal</span>
+    <a href="recover.html">Rest &amp; Recover</a>
     <a href="care.html">Complex Health Needs</a>
-    <a href="learn.html">Learn &amp; Train</a>
     <a href="work-with-me.html">Work with Ian</a>
+    <a href="bodywork.html">Bodywork</a>
+    <span class="mm-label">Learn</span>
+    <a href="learn.html">Learn &amp; Train</a>
+    <span class="mm-label">Experience</span>
     <a href="retreats.html">Retreats &amp; Expeditions</a>
+    <span class="mm-label">Live &amp; Build</span>
     <a href="live.html">Live &amp; Build</a>
-    <a href="join.html">Join the Network</a>
-    <a href="writing.html">Writing</a>
+    <span class="mm-label">About</span>
     <a href="index.html#about">About Ian</a>
+    <a href="philosophy.html">Philosophy</a>
+    <a href="writing.html">Writing</a>
+    <a href="join.html">Join the Network</a>
   </div>
 
   <header class="apply-hero">
@@ -313,14 +349,14 @@
                   <input type="radio" name="tier" value="bodywork" checked>
                   <div>
                     <div class="tier-option-label">In-Person Bodywork Session</div>
-                    <div class="tier-option-price">$240 – $300 · Guatemala, seasonal</div>
+                    <div class="tier-option-price">$240 – $300 · In person, where Ian is (currently Lake Atitlán)</div>
                   </div>
                 </label>
                 <label class="tier-option">
                   <input type="radio" name="tier" value="group">
                   <div>
                     <div class="tier-option-label">8-Week Group Cohort</div>
-                    <div class="tier-option-price">$1,500 – $1,800 · Virtual · Seasonal</div>
+                    <div class="tier-option-price">$1,500 – $1,800 · Online · 8 weeks</div>
                   </div>
                 </label>
                 <label class="tier-option">
@@ -333,8 +369,8 @@
                 <label class="tier-option">
                   <input type="radio" name="tier" value="waitlist">
                   <div>
-                    <div class="tier-option-label">Join the Waitlist</div>
-                    <div class="tier-option-price">Notify me when next cohort opens</div>
+                    <div class="tier-option-label">Join a Waitlist</div>
+                    <div class="tier-option-price">Group cohort or private 1:1 · Ian reaches out personally</div>
                   </div>
                 </label>
               </div>
@@ -394,6 +430,32 @@
               <textarea class="form-textarea" id="previous" name="previous" style="min-height: 80px;" placeholder="Therapy, coaching, plant medicine, meditation, other bodywork — brief notes on what's worked and what hasn't."></textarea>
             </div>
 
+            <!-- Quick health check -->
+            <div class="form-field apply-health">
+              <label class="form-label">Quick health check</label>
+              <p class="apply-health-help">This keeps your path safe. Yes or no is enough; Ian will ask about details privately.</p>
+              <fieldset class="apply-health-row"><legend>Right now I am</legend>
+                <label><input type="radio" name="health_now" value="Feeling well" data-label="Health now" required> Feeling well</label>
+                <label><input type="radio" name="health_now" value="Managing an ongoing condition" data-label="Health now"> Managing an ongoing condition</label>
+                <label><input type="radio" name="health_now" value="Unwell right now" data-label="Health now"> Unwell right now</label>
+              </fieldset>
+              <fieldset class="apply-health-row"><legend>Do you take regular medications?</legend>
+                <label><input type="radio" name="medications" value="No" data-label="Regular medications" required> No</label>
+                <label><input type="radio" name="medications" value="Yes" data-label="Regular medications"> Yes</label>
+                <label><input type="radio" name="medications" value="Prefer not to say" data-label="Regular medications"> Prefer not to say</label>
+              </fieldset>
+              <fieldset class="apply-health-row"><legend>Do you live with a chronic illness or condition?</legend>
+                <label><input type="radio" name="chronic_condition" value="No" data-label="Chronic condition" required> No</label>
+                <label><input type="radio" name="chronic_condition" value="Yes" data-label="Chronic condition"> Yes</label>
+                <label><input type="radio" name="chronic_condition" value="Prefer not to say" data-label="Chronic condition"> Prefer not to say</label>
+              </fieldset>
+              <fieldset class="apply-health-row"><legend>Are you acutely ill, or recovering from a recent injury, surgery or hospital stay?</legend>
+                <label><input type="radio" name="acutely_ill" value="No" data-label="Acutely ill or recovering" required> No</label>
+                <label><input type="radio" name="acutely_ill" value="Yes" data-label="Acutely ill or recovering"> Yes</label>
+              </fieldset>
+              <p class="apply-health-note" id="health-note" hidden></p>
+            </div>
+
             <!-- Submit -->
             <div class="form-submit-area">
               <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem;">
@@ -427,6 +489,13 @@
 
   <footer class="footer" aria-label="Site footer">
     <div class="container">
+      <div class="ah-stay">
+        <p class="ah-stay-text">Stay connected while you find your next step.</p>
+        <div class="ah-stay-actions">
+          <a href="https://instagram.com/iamadventurehealth" data-ah-link="instagram" class="btn btn-primary" target="_blank" rel="noopener">Follow @iamadventurehealth</a>
+          <a href="https://holistic.university/join" data-ah-link="holisticUniversityJoin" class="btn btn-outline" target="_blank" rel="noopener">Join Holistic University Free</a>
+        </div>
+      </div>
       <div class="footer-grid ah-footer-grid">
 
         <div class="footer-brand">
@@ -478,9 +547,9 @@
             Ian replies as soon as he can, but reply times aren&rsquo;t guaranteed. In a crisis or emergency, call your local emergency number.
           </p>
           <div style="margin-top: var(--s-8);">
-            <div class="footer-col-title">Base</div>
+            <div class="footer-col-title">Where</div>
             <p style="font-size: 0.82rem; color: rgba(242,237,227,0.4); line-height: 1.6;">
-              Maestro Valley<br>Lake Atitl&aacute;n, Guatemala
+              Currently at Lake Atitl&aacute;n, Guatemala<br>Working with people and projects internationally
             </p>
           </div>
         </div>
@@ -489,12 +558,30 @@
 
       <div class="footer-bottom">
         <span class="footer-copyright">&copy; 2026 Adventure Health. All rights reserved.</span>
-        <span class="footer-location">Lake Atitl&aacute;n, Guatemala</span>
+        <span class="footer-location">Lake Atitl&aacute;n, Guatemala &middot; Worldwide</span>
       </div>
     </div>
   </footer>
 
   <script>
+    // Quick health check: gentle guidance, never a block
+    (function () {
+      const note = document.getElementById('health-note');
+      const form = document.getElementById('application-form');
+      if (!note || !form) return;
+      form.addEventListener('change', () => {
+        const v = (n) => (form.querySelector('input[name="' + n + '"]:checked') || {}).value;
+        const stop = v('health_now') === 'Unwell right now' || v('acutely_ill') === 'Yes';
+        const review = v('health_now') === 'Managing an ongoing condition' || v('medications') === 'Yes' || v('chronic_condition') === 'Yes';
+        if (stop) {
+          note.innerHTML = 'Because you are unwell or recovering, Ian may suggest checking in with your own doctor first, or starting with <a href="care.html">health guidance</a>. You can still apply.';
+        } else if (review) {
+          note.textContent = 'Thank you. Ian will review your health answers with you before anything in person is confirmed.';
+        }
+        note.hidden = !(stop || review);
+      });
+    })();
+
     const params = new URLSearchParams(window.location.search);
     const tier = params.get('tier');
     if (tier) {

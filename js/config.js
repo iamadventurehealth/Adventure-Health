@@ -4,16 +4,17 @@
    ========================================= */
 
 window.AH_CONFIG = {
-  // Where forms are sent. Paste the Formspree form address here
-  // (it looks like https://formspree.io/f/abcd1234).
-  // While this is empty, forms open the visitor's email app instead,
-  // so nothing is ever silently lost.
-  formEndpoint: "",
+  // Where forms are sent. For now every form goes by email to Ian through
+  // FormSubmit (formsubmit.co). The first submission sends Ian an
+  // "Activate form" email; once he clicks it, every form arrives in his inbox.
+  // To switch to Ventari's system later, paste its address here instead.
+  formEndpoint: "https://formsubmit.co/ajax/iankirk@adventurehealth.info",
 
-  // Ian's email, used for "Talk with Ian" links and as the fallback for forms.
+  // Ian's email, used as the fallback if a form can't be sent.
   contactEmail: "iankirk@adventurehealth.info",
 
-  // Booking page for discovery calls (Calendly or Cal.com). Empty = email instead.
+  // Booking page for discovery calls (Calendly or Cal.com).
+  // Empty = "Talk with Ian" opens a short form that is emailed to Ian.
   bookingUrl: "",
 
   // Partner and channel links
@@ -24,6 +25,7 @@ window.AH_CONFIG = {
     maestroValley: "https://maestrovalley.com",
     goToRetreats: "https://gotoretreats.com",
     googleReview: "https://g.page/r/CXvfV_fb3k76EBM/review",
+    googleReviews: "https://maps.google.com/?cid=18036598593994350459",
     instagram: "https://instagram.com/iamadventurehealth",
     instagramPersonal: "https://instagram.com/yourehealed"
   }
@@ -48,18 +50,29 @@ window.AH_CONFIG = {
     try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
   }
   window.AH_source = function () {
-    return Object.assign({ page: window.location.pathname, submitted_at: new Date().toISOString() }, saved || {});
+    var now = new Date();
+    var local = "";
+    try { local = now.toLocaleString("en-US", { timeZone: "America/Guatemala", dateStyle: "full", timeStyle: "short" }) + " (Guatemala time)"; } catch (e) { local = now.toString(); }
+    return Object.assign({ page: window.location.pathname, date: local, submitted_at: now.toISOString() }, saved || {});
   };
 
-  /* Send a submission to the form address, trying twice before giving up. */
+  /* Send a submission to the form address, trying twice before giving up.
+     Resolves only when the service confirms it was delivered. */
   window.AH_post = function (payload) {
     var url = (window.AH_CONFIG || {}).formEndpoint;
+    var body = Object.assign({ _template: "table", _captcha: "false" }, payload);
     function once() {
       return fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) { if (!r.ok) throw new Error("send failed"); return r; });
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) throw new Error("send failed");
+        return r.json().catch(function () { return {}; });
+      }).then(function (data) {
+        if (data && (data.success === false || data.success === "false")) throw new Error(data.message || "not delivered");
+        return data;
+      });
     }
     return once().catch(function () {
       return new Promise(function (res) { setTimeout(res, 2000); }).then(once);
@@ -67,19 +80,17 @@ window.AH_CONFIG = {
   };
 })();
 
-/* Turns any link marked data-ah="talk" into the booking page or an email to Ian,
-   and data-ah-link="key" into the matching partner link above. */
+/* Turns data-ah-link="key" into the matching partner link above, and
+   data-ah="talk" into the booking page (when one is set). */
 (function () {
-  function talkHref(subject) {
+  window.AH_talkHref = function () {
     var c = window.AH_CONFIG;
-    if (c.bookingUrl) return c.bookingUrl;
-    return "mailto:" + c.contactEmail + "?subject=" + encodeURIComponent(subject || "Discovery call with Ian");
-  }
-  window.AH_talkHref = talkHref;
+    return c.bookingUrl ? c.bookingUrl : "#talk";
+  };
 
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('[data-ah="talk"]').forEach(function (a) {
-      a.setAttribute("href", talkHref(a.getAttribute("data-subject")));
+      a.setAttribute("href", window.AH_talkHref());
     });
     document.querySelectorAll("[data-ah-link]").forEach(function (a) {
       var url = window.AH_CONFIG.links[a.getAttribute("data-ah-link")];

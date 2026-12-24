@@ -112,12 +112,33 @@
     </a>
 
     <ul class="navbar-nav" role="list">
-      <li><a href="recover.html">Recover</a></li>
-      <li><a href="learn.html">Learn &amp; Train</a></li>
-      <li><a href="work-with-me.html">Work with Ian</a></li>
-      <li><a href="retreats.html">Retreats</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Heal</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="recover.html">Rest &amp; Recover</a></li>
+          <li><a href="care.html">Complex Health Needs</a></li>
+          <li><a href="work-with-me.html">Work with Ian</a></li>
+          <li><a href="bodywork.html">Bodywork</a></li>
+        </ul>
+      </li>
+      <li><a href="learn.html">Learn</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">Experience</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="retreats.html">Retreats</a></li>
+          <li><a href="retreats.html#expeditions">Expeditions</a></li>
+        </ul>
+      </li>
       <li><a href="live.html">Live &amp; Build</a></li>
-      <li><a href="writing.html">Writing</a></li>
+      <li class="nav-group">
+        <button type="button" class="nav-group-btn" aria-haspopup="true">About</button>
+        <ul class="nav-sub" role="list">
+          <li><a href="index.html#about">About Ian</a></li>
+          <li><a href="philosophy.html">Philosophy</a></li>
+          <li><a href="writing.html">Writing &amp; Field Guides</a></li>
+          <li><a href="join.html">Join the Network</a></li>
+        </ul>
+      </li>
       <li><a href="start.html" class="navbar-cta">Find Your Next Step</a></li>
     </ul>
 
@@ -130,16 +151,23 @@
 
   <!-- Mobile Menu -->
   <div class="mobile-menu" role="dialog" aria-label="Navigation menu">
-    <a href="start.html">Find Your Next Step</a>
-    <a href="recover.html">Recover</a>
+    <a href="start.html" class="mm-cta">Find Your Next Step</a>
+    <span class="mm-label">Heal</span>
+    <a href="recover.html">Rest &amp; Recover</a>
     <a href="care.html">Complex Health Needs</a>
-    <a href="learn.html">Learn &amp; Train</a>
     <a href="work-with-me.html">Work with Ian</a>
+    <a href="bodywork.html">Bodywork</a>
+    <span class="mm-label">Learn</span>
+    <a href="learn.html">Learn &amp; Train</a>
+    <span class="mm-label">Experience</span>
     <a href="retreats.html">Retreats &amp; Expeditions</a>
+    <span class="mm-label">Live &amp; Build</span>
     <a href="live.html">Live &amp; Build</a>
-    <a href="join.html">Join the Network</a>
-    <a href="writing.html">Writing</a>
+    <span class="mm-label">About</span>
     <a href="index.html#about">About Ian</a>
+    <a href="philosophy.html">Philosophy</a>
+    <a href="writing.html">Writing</a>
+    <a href="join.html">Join the Network</a>
   </div>
 
   <!-- PAGE HERO -->
@@ -281,7 +309,7 @@
                 </div>
                 <div style="font-size: 0.85rem; color: var(--mist); display: flex; gap: var(--s-3); align-items: flex-start;">
                   <span style="color: var(--sage-light); flex-shrink: 0;">—</span>
-                  Seasonally based, Lake Atitlan, Guatemala
+                  Currently at Lake Atitlán, Guatemala · working internationally
                 </div>
                 <div style="font-size: 0.85rem; color: var(--mist); display: flex; gap: var(--s-3); align-items: flex-start;">
                   <span style="color: var(--sage-light); flex-shrink: 0;">—</span>
@@ -299,7 +327,7 @@
             </div>
 
             <div style="margin-top: var(--s-8);" class="reveal-right">
-              <a href="apply.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Begin the Application</a>
+              <a href="start.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Find Your Next Step</a>
               <a href="work-with-me.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: var(--s-3);">See the Work</a>
             </div>
 
@@ -314,6 +342,13 @@
   <!-- FOOTER -->
   <footer class="footer" aria-label="Site footer">
     <div class="container">
+      <div class="ah-stay">
+        <p class="ah-stay-text">Stay connected while you find your next step.</p>
+        <div class="ah-stay-actions">
+          <a href="https://instagram.com/iamadventurehealth" data-ah-link="instagram" class="btn btn-primary" target="_blank" rel="noopener">Follow @iamadventurehealth</a>
+          <a href="https://holistic.university/join" data-ah-link="holisticUniversityJoin" class="btn btn-outline" target="_blank" rel="noopener">Join Holistic University Free</a>
+        </div>
+      </div>
       <div class="footer-grid ah-footer-grid">
 
         <div class="footer-brand">
@@ -365,9 +400,9 @@
             Ian replies as soon as he can, but reply times aren&rsquo;t guaranteed. In a crisis or emergency, call your local emergency number.
           </p>
           <div style="margin-top: var(--s-8);">
-            <div class="footer-col-title">Base</div>
+            <div class="footer-col-title">Where</div>
             <p style="font-size: 0.82rem; color: rgba(242,237,227,0.4); line-height: 1.6;">
-              Maestro Valley<br>Lake Atitl&aacute;n, Guatemala
+              Currently at Lake Atitl&aacute;n, Guatemala<br>Working with people and projects internationally
             </p>
           </div>
         </div>
@@ -376,7 +411,7 @@
 
       <div class="footer-bottom">
         <span class="footer-copyright">&copy; 2026 Adventure Health. All rights reserved.</span>
-        <span class="footer-location">Lake Atitl&aacute;n, Guatemala</span>
+        <span class="footer-location">Lake Atitl&aacute;n, Guatemala &middot; Worldwide</span>
       </div>
     </div>
   </footer>

@@ -1,28 +1,53 @@
 /* =========================================
    ADVENTURE HEALTH — FORMS
-   Any <form data-ah-form="Subject"> on the site is sent to the
-   form address in js/config.js. While that is empty, the form opens
-   the visitor's email app with everything filled in, so nothing is lost.
-   Optional: data-success="element-id" shows that element after a send.
+   - Any <form data-ah-form="Subject"> is sent to the form address in
+     js/config.js (for now: an email to Ian). Optional data-success="id"
+     shows that element after a send.
+   - Any link with data-ah="talk" or data-ah-modal="Subject" opens a short
+     pop-up form (name, email, phone, message) instead of an email app.
+   - Every finished form ends with a next step: follow on Instagram,
+     join Holistic University, or both.
    ========================================= */
 (function () {
+  var cfg = function () { return window.AH_CONFIG || { links: {} }; };
+
+  /* ---------- the next step shown after every form ---------- */
+  function nextSteps(title) {
+    var links = cfg().links || {};
+    var box = document.createElement("div");
+    box.className = "ah-next-steps";
+    box.innerHTML =
+      '<p class="ah-next-title"></p>' +
+      '<p class="ah-next-text">While Ian gets back to you, pick one or both:</p>' +
+      '<div class="ah-next-actions">' +
+      '<a class="btn btn-primary" target="_blank" rel="noopener" data-k="ig">Follow @iamadventurehealth</a>' +
+      '<a class="btn btn-outline" target="_blank" rel="noopener" data-k="hu">Join Holistic University free</a>' +
+      "</div>";
+    box.querySelector(".ah-next-title").textContent = title || "Your next step";
+    box.querySelector('[data-k="ig"]').href = links.instagram || "https://instagram.com/iamadventurehealth";
+    box.querySelector('[data-k="hu"]').href = links.holisticUniversityJoin || "https://holistic.university/join";
+    return box;
+  }
+  window.AH_nextSteps = nextSteps;
+
+  /* ---------- reading a form ---------- */
   function labelFor(form, input) {
     if (input.id) {
       var l = form.querySelector('label[for="' + input.id + '"]');
       if (l) return l.textContent.replace(/\s+/g, " ").trim();
     }
-    return input.name;
+    return input.getAttribute("data-label") || input.name;
   }
 
   function collect(form) {
-    var lines = [], data = {}, seen = {};
+    var lines = [], data = {};
     Array.prototype.forEach.call(form.elements, function (input) {
       if (!input.name || input.name === "website" || input.type === "submit" || input.type === "button") return;
       if ((input.type === "radio" || input.type === "checkbox") && !input.checked) return;
       var value = (input.value || "").trim();
       if (!value) return;
-      var label = input.type === "radio" ? input.name : labelFor(form, input);
-      if (seen[input.name]) { data[input.name] += ", " + value; } else { data[input.name] = value; seen[input.name] = true; }
+      var label = input.type === "radio" ? (input.getAttribute("data-label") || input.name) : labelFor(form, input);
+      data[input.name] = data[input.name] ? data[input.name] + ", " + value : value;
       lines.push(label + ": " + value);
     });
     return { data: data, text: lines.join("\n") };
@@ -34,53 +59,131 @@
     return s;
   }
 
-  function mailtoLink(cfg, subject, body) {
-    return "mailto:" + cfg.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  function mailtoLink(subject, body) {
+    return "mailto:" + cfg().contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("form[data-ah-form]").forEach(function (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var trap = form.querySelector('[name="website"]');
-        if (trap && trap.value) return;
-        if (!form.reportValidity()) return;
-        var tel = form.querySelector('input[type="tel"][required]');
-        if (tel && (tel.value.match(/\d/g) || []).length < 7) {
-          tel.setCustomValidity("Please add a phone or WhatsApp number, with your country code.");
-          tel.reportValidity();
-          tel.addEventListener("input", function () { tel.setCustomValidity(""); }, { once: true });
-          return;
-        }
+  /* ---------- sending a form ---------- */
+  function handleSubmit(form, e) {
+    e.preventDefault();
+    var trap = form.querySelector('[name="website"]');
+    if (trap && trap.value) return;
+    if (!form.reportValidity()) return;
+    var tel = form.querySelector('input[type="tel"][required]');
+    if (tel && (tel.value.match(/\d/g) || []).length < 7) {
+      tel.setCustomValidity("Please add a phone or WhatsApp number, with your country code.");
+      tel.reportValidity();
+      tel.addEventListener("input", function () { tel.setCustomValidity(""); }, { once: true });
+      return;
+    }
 
-        var cfg = window.AH_CONFIG || {};
-        var got = collect(form);
-        var who = got.data.name || got.data.email || "website visitor";
-        var subject = form.getAttribute("data-ah-form") + ": " + who;
-        var status = statusEl(form);
+    var got = collect(form);
+    var name = form.getAttribute("data-ah-form");
+    var who = got.data.name || got.data.email || "website visitor";
+    var subject = name + ": " + who;
+    var status = statusEl(form);
+    var button = form.querySelector('[type="submit"]');
+    if (button) button.disabled = true;
+    status.textContent = "Sending\u2026";
 
-        if (cfg.formEndpoint) {
-          status.textContent = "Sending\u2026";
-          var payload = Object.assign({ _subject: subject, form: form.getAttribute("data-ah-form"), summary: got.text }, got.data, window.AH_source ? window.AH_source() : {});
-          window.AH_post(payload).then(function () {
-            var ok = form.getAttribute("data-success") && document.getElementById(form.getAttribute("data-success"));
-            if (ok) { form.style.display = "none"; ok.style.display = "block"; ok.scrollIntoView({ behavior: "smooth", block: "center" }); }
-            else status.textContent = "Thank you. It's on its way to Ian and the team.";
-          }).catch(function () {
-            status.innerHTML = "";
-            status.appendChild(document.createTextNode("Something went wrong sending this. "));
-            var a = document.createElement("a"); a.href = mailtoLink(cfg, subject, got.text); a.textContent = "Email it to Ian instead";
-            status.appendChild(a);
-          });
-        } else {
-          window.location.href = mailtoLink(cfg, subject, got.text);
-          status.innerHTML = "";
-          status.appendChild(document.createTextNode("Your email app should open with everything filled in. Press send so Ian receives it. Nothing opened? "));
-          var a = document.createElement("a"); a.href = mailtoLink(cfg, subject, got.text); a.textContent = "Try again";
-          status.appendChild(a);
-          status.appendChild(document.createTextNode(" or email " + cfg.contactEmail + "."));
-        }
-      });
+    var payload = Object.assign({ _subject: subject, form: name }, got.data, window.AH_source ? window.AH_source() : {});
+    if (got.data.email) payload._replyto = got.data.email;
+
+    window.AH_post(payload).then(function () {
+      var okId = form.getAttribute("data-success");
+      var ok = okId && document.getElementById(okId);
+      if (ok) {
+        form.style.display = "none";
+        ok.style.display = "block";
+        if (!ok.querySelector(".ah-next-steps")) ok.appendChild(nextSteps("Your next step"));
+        ok.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        var done = document.createElement("div");
+        done.className = "ah-form-done";
+        var p = document.createElement("p");
+        p.className = "ah-form-thanks";
+        p.textContent = form.getAttribute("data-thanks") || "Thank you. It's on its way to Ian, and he'll reach out personally.";
+        done.appendChild(p);
+        done.appendChild(nextSteps("Your next step"));
+        form.replaceWith(done);
+      }
+    }).catch(function () {
+      if (button) button.disabled = false;
+      status.innerHTML = "";
+      status.appendChild(document.createTextNode("This couldn't be sent just now. "));
+      var a = document.createElement("a");
+      a.href = mailtoLink(subject, got.text);
+      a.textContent = "Email it to Ian instead";
+      status.appendChild(a);
+      status.appendChild(document.createTextNode(" (" + cfg().contactEmail + ")."));
     });
+  }
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest && e.target.closest("form[data-ah-form]");
+    if (form) handleSubmit(form, e);
+  });
+
+  /* ---------- pop-up forms (waitlists, talk with Ian, investing) ---------- */
+  var lastFocus = null;
+  function closeModal() {
+    var m = document.querySelector(".ah-modal");
+    if (m) m.remove();
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+
+  function openForm(subject, intro) {
+    closeModal();
+    lastFocus = document.activeElement;
+    var m = document.createElement("div");
+    m.className = "ah-modal";
+    m.innerHTML =
+      '<div class="ah-modal-backdrop" data-close></div>' +
+      '<div class="ah-modal-box" role="dialog" aria-modal="true" aria-labelledby="ah-modal-title">' +
+      '<button type="button" class="ah-modal-close" aria-label="Close" data-close>&times;</button>' +
+      '<h2 id="ah-modal-title" class="ah-modal-title"></h2>' +
+      '<p class="ah-modal-intro"></p>' +
+      '<form class="ah-form ah-modal-form" novalidate>' +
+      '<div><label for="m-name">Your name</label><input class="portal-input" id="m-name" name="name" type="text" autocomplete="name" required></div>' +
+      '<div><label for="m-email">Email</label><input class="portal-input" id="m-email" name="email" type="email" autocomplete="email" required></div>' +
+      '<div><label for="m-phone">Phone or WhatsApp, with country code</label><input class="portal-input" id="m-phone" name="phone" type="tel" autocomplete="tel" required></div>' +
+      '<div><label for="m-msg">Anything you\'d like Ian to know? (optional)</label><textarea class="portal-input" id="m-msg" name="message" rows="3"></textarea></div>' +
+      '<input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<div><button type="submit" class="btn btn-primary">Send to Ian</button></div>' +
+      '<p class="ah-form-status" role="status"></p>' +
+      '<p class="portal-small">Ian replies personally, as soon as he can. In a crisis or emergency, call your local emergency number.</p>' +
+      "</form></div>";
+    m.querySelector(".ah-modal-title").textContent = subject;
+    m.querySelector(".ah-modal-intro").textContent = intro || "Leave your details and Ian will reach out to you personally.";
+    m.querySelector("form").setAttribute("data-ah-form", subject);
+    m.addEventListener("click", function (e) { if (e.target.hasAttribute("data-close")) closeModal(); });
+    document.body.appendChild(m);
+    document.body.style.overflow = "hidden";
+    m.querySelector("#m-name").focus();
+  }
+  window.AH_openForm = openForm;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.querySelector(".ah-modal")) closeModal();
+  });
+
+  /* ---------- menu groups: tap to open on touch screens ---------- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".nav-group-btn");
+    document.querySelectorAll(".nav-group.open").forEach(function (g) {
+      if (!btn || g !== btn.parentNode) { g.classList.remove("open"); g.querySelector(".nav-group-btn").setAttribute("aria-expanded", "false"); }
+    });
+    if (btn) {
+      var open = btn.parentNode.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('[data-ah="talk"], [data-ah-modal]');
+    if (!a) return;
+    if (a.getAttribute("data-ah") === "talk" && cfg().bookingUrl) return;
+    e.preventDefault();
+    openForm(a.getAttribute("data-ah-modal") || a.getAttribute("data-subject") || "Talk with Ian", a.getAttribute("data-intro"));
   });
 })();
