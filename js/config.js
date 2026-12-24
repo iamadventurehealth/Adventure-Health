@@ -13,6 +13,18 @@ window.AH_CONFIG = {
   // Ian's email, used as the fallback if a form can't be sent.
   contactEmail: "iankirk@adventurehealth.info",
 
+  // Team members who also get a copy of every new submission, separated by
+  // commas, e.g. "name@adventurehealth.info, other@adventurehealth.info".
+  // Empty = only Ian is notified.
+  teamEmails: "",
+
+  // Send each person an automatic confirmation email (with their plan, for the
+  // evaluation). Set to false to turn confirmations off.
+  sendConfirmations: true,
+
+  // The live site's address, used for links inside confirmation emails.
+  siteUrl: "https://www.adventurehealth.info",
+
   // Booking page for discovery calls (Calendly or Cal.com).
   // Empty = "Talk with Ian" opens a short form that is emailed to Ian.
   bookingUrl: "",
@@ -56,15 +68,46 @@ window.AH_CONFIG = {
     return Object.assign({ page: window.location.pathname, date: local, submitted_at: now.toISOString() }, saved || {});
   };
 
+  /* The confirmation email each person receives after sending a form.
+     intro: what they did and what happens next; extra: lines added before the sign-off. */
+  window.AH_confirmText = function (name, intro, extra) {
+    var c = window.AH_CONFIG || {}, L = c.links || {};
+    var lines = [
+      "Hi " + (name || "there") + ",",
+      "",
+      intro,
+      ""
+    ];
+    if (extra && extra.length) lines = lines.concat(extra, [""]);
+    lines = lines.concat([
+      "WHILE YOU WAIT, PICK ONE OR BOTH",
+      "Follow @iamadventurehealth on Instagram: " + (L.instagram || "https://instagram.com/iamadventurehealth"),
+      "Join Holistic University, free to start: " + (L.holisticUniversityJoin || "https://holistic.university/join"),
+      "",
+      "Ian replies personally, as soon as he can, but reply times aren't guaranteed. In a crisis or emergency, please call your local emergency number.",
+      "Questions? Write to " + (c.contactEmail || "iankirk@adventurehealth.info") + ".",
+      "",
+      "Ian Kirk, RN",
+      "Adventure Health",
+      c.siteUrl || "https://www.adventurehealth.info"
+    ]);
+    return lines.join("\n");
+  };
+
   /* Send a submission to the form address, trying twice before giving up.
      Resolves only when the service confirms it was delivered. */
   window.AH_post = function (payload) {
     var url = (window.AH_CONFIG || {}).formEndpoint;
+    var cfg = window.AH_CONFIG || {};
     var body = Object.assign({ _template: "table", _captcha: "false" }, payload);
+    if (cfg.teamEmails && !body._cc) body._cc = cfg.teamEmails.replace(/\s+/g, "");
+    if (!cfg.sendConfirmations) delete body._autoresponse;
+    // Google Apps Script (Ian's Google account) accepts plain text without a preflight check
+    var google = /script\.google\.com/.test(url || "");
     function once() {
       return fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: google ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body)
       }).then(function (r) {
         if (!r.ok) throw new Error("send failed");

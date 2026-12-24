@@ -388,7 +388,7 @@ function renderContact(box) {
   form.appendChild(field("Phone or WhatsApp, with country code", "tel", "phone", "tel"));
   const consent = el("label", { class: "portal-consent" },
     el("input", { type: "checkbox", name: "consent" }),
-    el("span", { text: "Ian and the team can contact me about my results, and see my health answers to keep my next step safe." })
+    el("span", { text: "Email me my plan. Ian and the team can contact me about it, and see my health answers to keep my next step safe." })
   );
   form.appendChild(consent);
   form.appendChild(el("input", { type: "text", name: "website", class: "honeypot", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }));
@@ -397,9 +397,9 @@ function renderContact(box) {
 
   const row = el("div", { class: "portal-nav" });
   row.appendChild(el("button", { type: "button", class: "portal-back", onclick: back }, "Back"));
-  row.appendChild(el("button", { type: "submit", class: "btn btn-primary" }, "See my results"));
+  row.appendChild(el("button", { type: "submit", class: "btn btn-primary" }, "Send me my plan"));
   form.appendChild(row);
-  form.appendChild(el("p", { class: "portal-small", text: "Your details go to Ian and the team so they can follow up with you." }));
+  form.appendChild(el("p", { class: "portal-small", text: "Your plan appears on the next screen and arrives by email. Your details go only to Ian and the team." }));
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -450,14 +450,48 @@ function summaryText(result) {
   return lines.join("\n");
 }
 
+/* The plan, written as the email the person receives */
+function abs(href) {
+  const base = ((window.AH_CONFIG || {}).siteUrl || "").replace(/\/$/, "");
+  return /^https?:/.test(href || "") ? href : base + "/" + (href || "").replace(/^\//, "");
+}
+function linkLine(d) {
+  return d.href === "talk" ? "Ian will reach out to you personally about this." : d.action + ": " + abs(d.href);
+}
+function planText(result) {
+  const phase = PHASES[result.phase];
+  const first = DESTINATIONS[result.matches[0]];
+  const lines = [];
+  if (result.healthStop) {
+    lines.push("YOUR HEALTH COMES FIRST",
+      "Because you are unwell or recovering right now, please check in with your own doctor before anything physical. Ian, a registered nurse, can help you think it through privately.", "");
+  }
+  lines.push("WHERE YOU ARE", phase.name, phase.text, "",
+    "ONE ACTION TODAY", linkLine(first), "",
+    "WHAT WILL SERVE YOU BEST");
+  result.matches.forEach((k, i) => {
+    const d = DESTINATIONS[k];
+    lines.push((i + 1) + ". " + d.title, "   " + d.blurb, "   " + linkLine(d));
+    if (result.healthReview && (d.inPerson || d.physical)) lines.push("   Ian will check this is a safe fit for your health before you go.");
+  });
+  lines.push("", "WHAT HAPPENS NEXT",
+    "Ian and the team have your details and will follow up personally where it helps. You can take the evaluation again any time: " + abs("start.html"),
+    "", "This is a guide to next steps, not a medical or psychological assessment.");
+  return lines;
+}
+function teamFollowUp(result) {
+  if (result.flags.length) return "Ian: reach out personally (" + result.flags.join("; ") + ")";
+  return "Team: send a personal welcome by WhatsApp or email, and check they started: " + DESTINATIONS[result.matches[0]].action;
+}
+
 function send(result, statusEl) {
   const cfg = window.AH_CONFIG || {};
   const text = summaryText(result);
-  const subject = "Next step evaluation: " + (answers.name || "visitor") + (result.flags.length ? " (needs Ian)" : "");
+  const subject = (result.flags.length ? "Needs Ian: " : "New: ") + "next step evaluation from " + (answers.name || "a visitor");
   if (cfg.formEndpoint) {
     statusEl.textContent = "Sending your results to Ian\u2026";
     window.AH_post(payloadFor(result, subject, text)).then(() => {
-      statusEl.textContent = "Your results are with Ian and the team. They will follow up where it makes sense, as soon as they can.";
+      statusEl.textContent = "Your plan is on its way to " + answers.email + ". If you don't see it in a few minutes, check your spam or promotions folder. Ian and the team have your details and will follow up where it helps.";
     }).catch(() => {
       statusEl.textContent = "";
       statusEl.appendChild(el("span", { text: "Something went wrong sending your results. " }));
@@ -480,8 +514,12 @@ function payloadFor(result, subject, text) {
   return Object.assign({
     _subject: subject,
     _replyto: answers.email,
+    _autoresponse: window.AH_confirmText ? window.AH_confirmText(answers.name,
+      "Thank you for taking the Adventure Health evaluation. Here is your plan, so you can come back to it any time.",
+      planText(result)) : undefined,
     form: "Next step evaluation",
     name: answers.name, email: answers.email, phone: answers.phone,
+    follow_up: teamFollowUp(result),
     phase: PHASES[result.phase].name,
     matches: result.matches.map((k) => DESTINATIONS[k].title).join(", "),
     first_action: DESTINATIONS[result.matches[0]].action,

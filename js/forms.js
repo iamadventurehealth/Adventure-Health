@@ -63,6 +63,35 @@
     return "mailto:" + cfg().contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
+  /* ---------- what the person is told, and what Ian or the team should do ---------- */
+  function followUp(form, d) {
+    var f = (form || "").toLowerCase();
+    if (f.indexOf("waitlist") > -1 || f.indexOf("expeditions list") > -1) return {
+      person: "You're on the " + form.replace(/ waitlist$/i, "") + " waitlist. Ian will reach out to you personally to talk through your pathway and let you know when a spot opens.",
+      team: "Ian: reach out personally to discuss their pathway (" + form + ")"
+    };
+    if (f === "application") return {
+      person: "Your application" + (d.tier ? " (" + d.tier + ")" : "") + " reached Ian. He reads every application personally and will reach out to talk through your pathway. No payment is collected at this stage.",
+      team: "Ian: review the application and reach out personally" + (d.health_now && d.health_now !== "Feeling well" ? ". Health answers need review first." : "")
+    };
+    if (f === "complex health needs") return {
+      person: "Your request for health guidance reached Ian. As a registered nurse, he'll read it personally and reach out to talk it through privately. Please keep working with your own doctor in the meantime.",
+      team: "Ian: reach out personally (complex health needs). Keep health details private."
+    };
+    if (f === "join the network") return {
+      person: "Thank you for offering to join the Adventure Health network. Ian and the team will review what you sent and reach out personally about next steps.",
+      team: "Team: review this network application, then Ian reaches out"
+    };
+    if (f.indexOf("invest") > -1 || f.indexOf("building") > -1) return {
+      person: "Thank you for your interest in building or investing in the network. Ian will reach out to you personally to start the conversation.",
+      team: "Ian: reach out personally (building or investing)"
+    };
+    return {
+      person: "Your message reached Ian. He'll reach out to you personally, as soon as he can.",
+      team: "Ian: reply personally (" + form + ")"
+    };
+  }
+
   /* ---------- sending a form ---------- */
   function handleSubmit(form, e) {
     e.preventDefault();
@@ -86,8 +115,12 @@
     if (button) button.disabled = true;
     status.textContent = "Sending\u2026";
 
-    var payload = Object.assign({ _subject: subject, form: name }, got.data, window.AH_source ? window.AH_source() : {});
-    if (got.data.email) payload._replyto = got.data.email;
+    var plan = followUp(name, got.data);
+    var payload = Object.assign({ _subject: subject, form: name, follow_up: plan.team }, got.data, window.AH_source ? window.AH_source() : {});
+    if (got.data.email) {
+      payload._replyto = got.data.email;
+      if (window.AH_confirmText) payload._autoresponse = window.AH_confirmText((got.data.name || "").split(" ")[0], plan.person);
+    }
 
     window.AH_post(payload).then(function () {
       var okId = form.getAttribute("data-success");
@@ -102,7 +135,7 @@
         done.className = "ah-form-done";
         var p = document.createElement("p");
         p.className = "ah-form-thanks";
-        p.textContent = form.getAttribute("data-thanks") || "Thank you. It's on its way to Ian, and he'll reach out personally.";
+        p.textContent = form.getAttribute("data-thanks") || ("Thank you. It's on its way to Ian, and he'll reach out personally." + (got.data.email ? " A confirmation is on its way to " + got.data.email + " (check spam or promotions if you don't see it)." : ""));
         done.appendChild(p);
         done.appendChild(nextSteps("Your next step"));
         form.replaceWith(done);
