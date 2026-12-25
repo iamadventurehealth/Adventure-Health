@@ -415,3 +415,6 @@ html, body { overflow-x: clip; }
 .application-section .ah-next-title { color: var(--gold); }
 .application-section .ah-next-actions .btn-outline { color: var(--dark); border-color: rgba(8, 14, 10, 0.35); }
 .application-section .ah-next-actions .btn-outline:hover { background: var(--dark); color: var(--cream); }
+
+/* Follow-up email opt-in */
+.ah-optin { margin-top: var(--s-1); }

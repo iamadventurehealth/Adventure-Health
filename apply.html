@@ -107,6 +107,9 @@
     .apply-health-note { font-size: 0.88rem; color: var(--dark); background: rgba(201, 173, 140, 0.2); border-left: 3px solid var(--sand); padding: var(--s-3) var(--s-4); border-radius: 4px; }
     .apply-health-note a { text-decoration: underline; }
 
+    .apply-optin { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: rgba(8, 14, 10, 0.8); cursor: pointer; line-height: 1.5; }
+    .apply-optin input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--terracotta); }
+
     /* Form fields */
     .form-main {}
 
@@ -454,6 +457,11 @@
                 <label><input type="radio" name="acutely_ill" value="Yes" data-label="Acutely ill or recovering"> Yes</label>
               </fieldset>
               <p class="apply-health-note" id="health-note" hidden></p>
+            </div>
+
+            <!-- Follow-up emails -->
+            <div class="form-field">
+              <label class="apply-optin"><input type="checkbox" name="email_updates" value="Yes"> <span>Send me follow-up emails from Adventure Health: next steps, retreats and practical tips. Unsubscribe anytime.</span></label>
             </div>
 
             <!-- Submit -->

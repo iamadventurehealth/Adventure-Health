@@ -50,6 +50,8 @@
       data[input.name] = data[input.name] ? data[input.name] + ", " + value : value;
       lines.push(label + ": " + value);
     });
+    var opt = form.querySelector('input[name="email_updates"]');
+    if (opt && !opt.checked) { data.email_updates = "No"; lines.push("Follow-up emails: No"); }
     return { data: data, text: lines.join("\n") };
   }
 
@@ -110,7 +112,13 @@
     var name = form.getAttribute("data-ah-form");
     var who = got.data.name || got.data.email || "website visitor";
     var subject = name + ": " + who;
+    if (form.getAttribute("data-sent")) return;          // a double tap sends once
+    form.setAttribute("data-sent", "1");
     var plan = followUp(name, got.data);
+    if (got.data.email_updates === "Yes") {
+      plan.person += "\n\nYou also asked for follow-up emails from Adventure Health, so you'll hear from us now and then. You can unsubscribe anytime.";
+      plan.team += ". Wants follow-up emails: add to the email list.";
+    }
     var payload = Object.assign({ _subject: subject, form: name, follow_up: plan.team }, got.data, window.AH_source ? window.AH_source() : {});
     if (got.data.email) {
       payload._replyto = got.data.email;
@@ -183,6 +191,7 @@
       '<div><label for="m-email">Email</label><input class="portal-input" id="m-email" name="email" type="email" autocomplete="email" required></div>' +
       '<div><label for="m-phone">Phone or WhatsApp, with country code</label><input class="portal-input" id="m-phone" name="phone" type="tel" autocomplete="tel" required></div>' +
       '<div><label for="m-msg">Anything you\'d like Ian to know? (optional)</label><textarea class="portal-input" id="m-msg" name="message" rows="3"></textarea></div>' +
+      '<label class="portal-consent ah-optin"><input type="checkbox" name="email_updates" value="Yes"><span>Send me follow-up emails from Adventure Health: next steps, retreats and practical tips. Unsubscribe anytime.</span></label>' +
       '<input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div><button type="submit" class="btn btn-primary">Send to Ian</button></div>' +
       '<p class="ah-form-status" role="status"></p>' +

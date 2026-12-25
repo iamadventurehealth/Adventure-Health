@@ -391,6 +391,10 @@ function renderContact(box) {
     el("span", { text: "Email me my plan. Ian and the team can contact me about it, and see my health answers to keep my next step safe." })
   );
   form.appendChild(consent);
+  form.appendChild(el("label", { class: "portal-consent ah-optin" },
+    el("input", { type: "checkbox", name: "email_updates", value: "Yes" }),
+    el("span", { text: "Send me follow-up emails from Adventure Health: next steps, retreats and practical tips. Unsubscribe anytime." })
+  ));
   form.appendChild(el("input", { type: "text", name: "website", class: "honeypot", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }));
   const err = el("p", { class: "portal-error", role: "alert" });
   form.appendChild(err);
@@ -409,6 +413,9 @@ function renderContact(box) {
     if (!form.name.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Please add your first name and a valid email."; return; }
     if ((phone.match(/\d/g) || []).length < 7) { err.textContent = "Please add a phone or WhatsApp number, with your country code."; return; }
     if (!form.consent.checked) { err.textContent = "Please tick the box so Ian and the team can reach you."; return; }
+    if (form.getAttribute("data-sent")) return;          // a double tap sends once
+    form.setAttribute("data-sent", "1");
+    answers.emailUpdates = form.email_updates.checked ? "Yes" : "No";
     answers.name = form.name.value.trim();
     answers.email = email;
     answers.phone = phone;
@@ -477,11 +484,13 @@ function planText(result) {
   lines.push("", "WHAT HAPPENS NEXT",
     "Ian and the team have your details and will follow up personally where it helps. You can take the evaluation again any time: " + abs("start.html"),
     "", "This is a guide to next steps, not a medical or psychological assessment.");
+  if (answers.emailUpdates === "Yes") lines.push("", "You also asked for follow-up emails from Adventure Health, so you'll hear from us now and then. You can unsubscribe anytime.");
   return lines;
 }
 function teamFollowUp(result) {
-  if (result.flags.length) return "Ian: reach out personally (" + result.flags.join("; ") + ")";
-  return "Team: send a personal welcome by WhatsApp or email, and check they started: " + DESTINATIONS[result.matches[0]].action;
+  const list = answers.emailUpdates === "Yes" ? ". Wants follow-up emails: add to the email list." : "";
+  if (result.flags.length) return "Ian: reach out personally (" + result.flags.join("; ") + ")" + list;
+  return "Team: send a personal welcome by WhatsApp or email, and check they started: " + DESTINATIONS[result.matches[0]].action + list;
 }
 
 function send(result, statusEl) {
@@ -532,6 +541,7 @@ function payloadFor(result, subject, text) {
     support: labelOf(q("support"), answers.support),
     travel: labelOf(q("travel"), answers.travel),
     consent: "yes",
+    email_updates: answers.emailUpdates || "No",
     summary: text
   }, window.AH_source ? window.AH_source() : {});
 }

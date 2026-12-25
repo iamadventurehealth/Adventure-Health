@@ -4,11 +4,14 @@
    ========================================= */
 
 window.AH_CONFIG = {
-  // Where forms are sent. For now every form goes by email to Ian through
-  // FormSubmit (formsubmit.co). The first submission sends Ian an
-  // "Activate form" email; once he clicks it, every form arrives in his inbox.
-  // To switch to Ventari's system later, paste its address here instead.
-  formEndpoint: "https://formsubmit.co/ajax/iankirk@adventurehealth.info",
+  // Where forms are sent: the site's own sender (api/submit.js), which emails Ian,
+  // sends each person their confirmation through Resend, and adds opted-in people
+  // to Resend Contacts. It needs RESEND_API_KEY set in the Vercel project.
+  formEndpoint: "/api/submit",
+
+  // Used only while the site's own sender (above) isn't set up yet: it answers
+  // "not set up" until the Resend key is added in Vercel, and forms then go here.
+  fallbackEndpoint: "https://formsubmit.co/ajax/iankirk@adventurehealth.info",
 
   // Ian's email, used as the fallback if a form can't be sent.
   contactEmail: "iankirk@adventurehealth.info",
@@ -105,9 +108,7 @@ window.AH_CONFIG = {
   function writeBox(items) { try { localStorage.setItem(OUTBOX, JSON.stringify(items)); } catch (e) {} }
   function dropFromBox(id) { writeBox(readBox().filter(function (x) { return x.id !== id; })); }
 
-  function deliver(body) {
-    var cfg = window.AH_CONFIG || {};
-    var url = cfg.formEndpoint;
+  function deliver(body, url) {
     var google = /script\.google\.com/.test(url || "");   // Ian's Google account: plain text, no preflight
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
@@ -118,6 +119,7 @@ window.AH_CONFIG = {
       headers: google ? { "Content-Type": "text/plain;charset=utf-8" } : { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(body)
     }).then(function (r) {
+      if (r.status === 404 || r.status === 405 || r.status === 503) { var e = new Error("not set up"); e.notSetUp = true; throw e; }
       if (!r.ok) throw new Error("send failed");
       return r.json().catch(function () { return {}; });
     }).then(function (data) {
@@ -127,9 +129,13 @@ window.AH_CONFIG = {
   }
 
   function withRetries(body) {
+    var cfg = window.AH_CONFIG || {};
+    var url = cfg.formEndpoint;
     var waits = [3000, 10000];
     function attempt(i) {
-      return deliver(body).catch(function (err) {
+      return deliver(body, url).catch(function (err) {
+        // The site's own sender isn't set up: switch to the fallback, nothing was sent
+        if (err.notSetUp && cfg.fallbackEndpoint && url !== cfg.fallbackEndpoint) { url = cfg.fallbackEndpoint; return attempt(i); }
         if (i >= waits.length) throw err;
         return new Promise(function (res) { setTimeout(res, waits[i]); }).then(function () { return attempt(i + 1); });
       });
